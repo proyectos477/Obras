@@ -316,10 +316,13 @@ legend{font-weight:800;font-size:17px;padding:0}
   <p class="mute small">Tus obras, visitas, faltantes y fotos están guardados solo en este teléfono. Guarda un respaldo en Google Drive cada semana; con él puedes recuperar todo en otro teléfono.</p>
   <div id="bakInfo" class="small"></div>
   <div class="sendrow">
-    <button type="button" class="pri" id="bkShare">Compartir respaldo (Drive, WhatsApp…)</button>
-    <button type="button" id="bkDown">Descargar archivo</button>
+    <button type="button" class="pri" id="bkPrep">Preparar respaldo</button>
   </div>
-  <label class="addph" style="margin-top:16px">Restaurar desde un respaldo<input id="bkFile" type="file" accept=".json,application/json"></label>
+  <div class="sendrow" id="bkOut" hidden>
+    <button type="button" class="pri" id="bkShare">Compartir (Drive, WhatsApp…)</button>
+    <button type="button" id="bkDown">Guardar en Descargas</button>
+  </div>
+  <label class="addph" style="margin-top:16px">Restaurar desde un respaldo<input id="bkFile" type="file" accept=".txt,.json,text/plain,application/json"></label>
   <div class="mute small">Al restaurar se agregan las obras del archivo; las que ya existen se actualizan.</div>
   <div class="small" id="bkMsg" style="margin-top:8px"></div>
   <div class="dfoot"><button type="button" data-close>Cerrar</button></div>
@@ -678,16 +681,21 @@ const b64=blob=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(Stri
 async function armarRespaldo(){
   const fts=await all('fotos');const fotosOut=[];for(const f of fts)fotosOut.push({id:f.id,type:f.type,data:await b64(f.blob)});
   const data={app:'control-obras',version:2,exportado:new Date().toISOString(),obras,visitas,pendientes:pend,firma,fotos:fotosOut};
-  const d=new Date(),n='respaldo-obras-'+today()+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.json';
-  return new File([JSON.stringify(data)],n,{type:'application/json'})}
+  const d=new Date(),n='respaldo-obras-'+today()+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.txt';
+  return new File([JSON.stringify(data)],n,{type:'text/plain'})}
 async function marcarBak(){lastBak=Date.now();await setAj('lastBak',lastBak);renderBak();bakInfo()}
 async function bakInfo(){const n=(await all('fotos').catch(()=>[])).length;
   $('bakInfo').textContent=`${obras.length} obras · ${visitas.length} visitas · ${pend.length} faltantes · ${n} fotos. `+(lastBak?'Último respaldo: '+new Date(lastBak).toLocaleDateString('es-DO',{day:'numeric',month:'long'})+'.':'Sin respaldos todavía.')}
-function openBak(){$('bkMsg').textContent='';bakInfo();$('dBak').showModal()}
-$('bkShare').onclick=async()=>{$('bkMsg').textContent='Preparando el archivo…';try{const f=await armarRespaldo();
-  if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Respaldo de obras'});await marcarBak();$('bkMsg').textContent='Respaldo compartido.'}
-  else{descargar(f,$('bkMsg'));await marcarBak()}}catch(e){$('bkMsg').textContent=e.name==='AbortError'?'Cancelado.':'No se pudo compartir: '+(e.message||e)}};
-$('bkDown').onclick=async()=>{$('bkMsg').textContent='Preparando el archivo…';try{descargar(await armarRespaldo(),$('bkMsg'));await marcarBak()}catch(e){$('bkMsg').textContent='No se pudo crear: '+(e.message||e)}};
+function openBak(){$('bkMsg').textContent='';$('bkOut').hidden=true;bkFileOut=null;bakInfo();$('dBak').showModal()}
+let bkFileOut=null;
+$('bkPrep').onclick=async()=>{$('bkPrep').disabled=true;$('bkOut').hidden=true;$('bkMsg').textContent='Preparando el archivo…';
+  try{bkFileOut=await armarRespaldo();$('bkMsg').textContent='Listo: '+bkFileOut.name+' ('+Math.round(bkFileOut.size/1024)+' KB). Ahora elige cómo guardarlo.';
+    $('bkShare').hidden=!navigator.canShare?.({files:[bkFileOut]});$('bkOut').hidden=false}
+  catch(e){$('bkMsg').textContent='No se pudo preparar: '+(e.message||e)}finally{$('bkPrep').disabled=false}};
+// Compartir se llama directo desde el toque: Android lo rechaza ("permiso denegado") si hay una espera antes.
+$('bkShare').onclick=async()=>{if(!bkFileOut)return;try{await navigator.share({files:[bkFileOut],title:'Respaldo de obras'});await marcarBak();$('bkMsg').textContent='Respaldo compartido. Si lo guardaste en Drive, ya está seguro.'}
+  catch(e){if(e.name==='AbortError')$('bkMsg').textContent='Cancelado.';else $('bkMsg').textContent='No se pudo compartir ('+(e.message||e.name)+'). Usa Guardar en Descargas y súbelo a Drive desde ahí.'}};
+$('bkDown').onclick=async()=>{if(!bkFileOut)return;descargar(bkFileOut,$('bkMsg'));await marcarBak()};
 function descargar(f,msg){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);if(msg)msg.textContent='Guardado en Descargas: '+f.name}
 $('bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('bkMsg').textContent='Leyendo el respaldo…';
   try{const d=JSON.parse(await f.text());if(d.app!=='control-obras')throw new Error('El archivo no es un respaldo de esta app');
