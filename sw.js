@@ -1,9 +1,14 @@
 // Guarda la app en el teléfono para que abra sin conexión.
-const V = 'obras-v1';
+const V = 'obras-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(async c => {
+    await c.addAll(FILES);
+    // La librería de PDF se guarda aparte: si falla, la app instala igual y la baja al primer reporte con internet.
+    try { await c.add(new Request(JSPDF, { mode: 'cors' })); } catch (err) {}
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -23,8 +28,8 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html')));
     return;
   }
-  // Archivos propios y tipografía: la copia guardada, y se refresca en segundo plano.
-  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  // Archivos propios, tipografía y librería de PDF: la copia guardada, y se refresca en segundo plano.
+  if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$|cdnjs\.cloudflare\.com$/.test(url.hostname)) {
     e.respondWith(caches.open(V).then(async c => {
       const hit = await c.match(r);
       const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => hit);

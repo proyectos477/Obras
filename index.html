@@ -9,176 +9,220 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b1);--line:light-dark(#e2e5ea,#2a313b);--card:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8dff);--amber:#ffb400;--green:#00a05a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0b0e12);--sf:light-dark(#fff,#151a21);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b1);--line:light-dark(#e2e5ea,#262d37);--soft:light-dark(#eef0f3,#1d232c);--dark:#111418;--red:#e6261f;--blue:light-dark(#0a5cff,#4d8dff);--amber:#ffb400;--green:#00a05a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:600}
-button.pri{background:var(--ink);color:var(--bg)}button.ghost{border-color:transparent}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
-textarea{min-height:90px;resize:vertical}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);font-weight:700}
+button.pri{background:var(--ink);border-color:var(--ink);color:var(--sf)}
+button.ghost{border-color:transparent;background:none}
+button.danger{color:var(--red)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
 .mute{color:var(--mute)}.small{font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.net{background:var(--amber);color:#111;font-size:14px;font-weight:600;text-align:center;padding:6px 12px}
-.bak{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--card);font-size:14px;padding:6px 12px}
+.net{background:var(--amber);color:#111;font-size:14px;font-weight:700;text-align:center;padding:6px 12px}
+.bak{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--soft);font-size:14px;padding:6px 12px}
 .bak button{min-height:36px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.hero{background:var(--ink);color:var(--bg);padding:28px 0 32px}
-.hero h1{font-size:clamp(32px,6vw,52px)}
-.hero .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px}
-.stats div{font-size:14px}.stats b{display:block;font-size:34px;line-height:1}
-.hero button{border-color:var(--bg);background:var(--ink);color:var(--bg)}
-.hero button.pri{background:var(--amber);border-color:var(--amber);color:#111}
+.bar{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:6px;height:56px}
+.bar b{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:none;border:0;color:#fff;padding:0 10px;min-width:44px}
+.logo{display:flex;gap:3px;align-items:center;margin-inline-end:6px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 </style>
 <div class="net" id="net" hidden></div>
 <div class="bak" id="bak" hidden><span id="bakT"></span><button type="button" id="bakGo">Respaldar ahora</button></div>
-<header class="hero" id="hero">
-  <div class="wrap">
-    <div class="row">
-      <div><h1>Control de obras</h1><div style="opacity:.75">Redes, CCTV, domótica y sonido en villas</div></div>
-      <div class="acts"><button id="bBak" type="button">Respaldo</button><button class="pri" id="bNueva" type="button">Nueva obra</button></div>
-    </div>
-    <div class="stats" id="stats"></div>
-  </div>
-</header>
+<header class="bar"><div class="wrap">
+  <button type="button" id="bBack" hidden aria-label="Volver">←</button>
+  <span class="logo" id="logo"><i style="--c:var(--amber)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--red)"></i><i style="--c:var(--green)"></i></span>
+  <b id="barT">Control de obras</b>
+  <button type="button" id="bBak">Respaldo</button>
+</div></header>
 
 <style>
-.status{padding:10px 0;font-size:14px;color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.hero{background:var(--dark);color:#fff;padding:8px 0 28px}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.hero p{margin:6px 0 0;opacity:.75}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stats div{background:#1d232c;border-radius:14px;padding:12px;font-size:13px;line-height:1.3}
+.stats b{display:block;font-size:28px;line-height:1.1}
+.stats .w b{color:#ff6a62}
+.hero .new{margin-top:18px;background:var(--amber);border-color:var(--amber);color:#111;width:100%;max-width:320px}
+.status{padding:14px 0;font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
 .tools input{flex:1 1 220px;width:auto}
-.chip{min-height:44px;border-radius:22px;border:2px solid var(--line);padding:0 16px}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;padding-bottom:48px}
-.card{background:var(--card);border-radius:16px;padding:18px;border:2px solid transparent;cursor:pointer;display:flex;flex-direction:column;gap:14px}
-.card:hover,.card:focus-visible{border-color:var(--ink);outline:none}
-.card h2{font-size:22px}
-.card .foot{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.warn{color:var(--red);font-weight:600}
-.empty{padding:40px 0 64px;max-width:720px}
-.empty h2{font-size:32px;margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:40px;border-radius:20px;padding:0 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sf)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding-bottom:48px}
+.card{background:var(--sf);border-radius:18px;padding:16px;border:1.5px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--ink)}
+.card h2{font-size:20px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pct{font-size:22px;font-weight:800;line-height:1}
+.pct small{display:block;font-size:11px;font-weight:600;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.warn{color:var(--red);font-weight:700}
+.empty{padding:32px 0 64px;max-width:640px}
+.empty h2{font-size:28px;margin-bottom:10px}
+.srow{display:grid;grid-template-columns:92px minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:13px}
+.srow .sn{font-weight:700}
+.srow .sp{text-align:end;font-weight:700}
+.srow .cur{grid-column:2/4;font-size:12px;color:var(--mute);margin-top:-6px}
+.mbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.mbar i{height:8px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}
+.mbar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c)}
+.mbar i.bloqueada::after{background:var(--red);width:100%}
 </style>
+<section class="hero" id="hero"><div class="wrap">
+  <h1>Control de obras</h1>
+  <p>Data / CCTV · Domótica · Sonido</p>
+  <div class="stats" id="stats"></div>
+  <button class="new" id="bNueva" type="button">+ Nueva obra</button>
+</div></section>
 <main class="wrap" id="vList">
   <div class="status" id="status">Cargando obras…</div>
   <div class="tools" id="tools" hidden>
     <input id="q" type="search" placeholder="Buscar obra o cliente" aria-label="Buscar obra o cliente">
-    <button class="chip" type="button" data-f="todas" aria-pressed="true">Todas</button>
-    <button class="chip" type="button" data-f="activas" aria-pressed="false">En curso</button>
-    <button class="chip" type="button" data-f="bloq" aria-pressed="false">Con bloqueos</button>
-    <button class="chip" type="button" data-f="listas" aria-pressed="false">Terminadas</button>
+    <div class="chips">
+      <button class="chip" type="button" data-f="todas" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" data-f="activas" aria-pressed="false">En curso</button>
+      <button class="chip" type="button" data-f="bloq" aria-pressed="false">Con bloqueos</button>
+      <button class="chip" type="button" data-f="listas" aria-pressed="false">Terminadas</button>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
   <section class="empty" id="empty" hidden>
     <h2>Registra tu primera obra</h2>
-    <p class="mute">Todo se guarda en este teléfono y funciona sin conexión. Cada villa avanza por cuatro etapas. En cada visita anotas qué se hizo, subes fotos y apuntas lo que falta; con esos faltantes la página arma el correo para pedirlos.</p>
-    <div id="demoMetro" style="margin:28px 0"></div>
+    <p class="mute">Todo se guarda en este teléfono y funciona sin conexión. Cada sistema de la villa avanza por cuatro etapas. En cada visita anotas qué se hizo, subes fotos y apuntas lo que falta; con eso sacas el reporte en PDF o el correo para pedir lo que necesitas.</p>
+    <div id="demoMetro" style="margin:24px 0"></div>
     <button class="pri" type="button" id="bNueva2">Crear obra</button>
   </section>
 </main>
 
 <style>
 .metro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.st{position:relative;text-align:center;padding:0 4px;background:none;border:0;min-height:0;border-radius:8px;font-weight:400}
-.st::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:7px;background:var(--c);opacity:.22}
+.st{position:relative;text-align:center;padding:0 2px;background:none;border:0;min-height:0;border-radius:8px;font-weight:400}
+.st::before{content:"";position:absolute;top:16px;right:50%;width:100%;height:8px;background:var(--c);opacity:.2}
 .st:first-child::before{display:none}
 .st.on::before{opacity:1}
-.dot{position:relative;z-index:1;width:33px;height:33px;margin:0 auto;border-radius:50%;border:7px solid var(--c);background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
+.dot{position:relative;z-index:1;width:40px;height:40px;margin:0 auto;border-radius:50%;border:8px solid var(--c);background:var(--sf);display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
 .st.pendiente .dot{border-color:var(--line)}
 .st.lista .dot{background:var(--c);color:#fff}
 .st.bloqueada .dot{border-color:var(--red);background:var(--red);color:#fff}
 .st .n{display:block;font-weight:800;font-size:13px;margin-top:6px;line-height:1.2}
 .st .s{display:block;font-size:12px;color:var(--mute)}
-.st.bloqueada .s{color:var(--red);font-weight:600}
-.big .dot{width:46px;height:46px;border-width:9px;font-size:16px}
-.big .st::before{top:18px;height:10px}
-.big .n{font-size:15px}.big .s{font-size:13px}
-button.st:hover .dot{transform:scale(1.08)}
+.st.bloqueada .s{color:var(--red);font-weight:700}
 .st .sh{display:none}
 @media(max-width:560px){.st .l{display:none}.st .sh{display:inline}}
+button.st:active .dot{transform:scale(.94)}
 </style>
 
 <style>
-#vObra{padding-bottom:64px}
-.back{margin:16px 0 0;padding-inline:8px}
-.ohead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;padding:16px 0 24px;border-bottom:2px solid var(--line)}
-.ohead h1{font-size:clamp(30px,5vw,46px)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.bigline{padding:28px 0;border-bottom:2px solid var(--line)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-top:24px}
-@media(min-width:900px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.cols h2{font-size:24px;margin-bottom:12px}
-.pend{list-style:none;margin:0;padding:0}
-.pend li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.pend input[type=checkbox]{width:22px;height:22px;min-height:0;margin-top:3px;flex:none;accent-color:var(--green)}
-.pend .t{flex:1}
-.pend .meta{font-size:13px;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--card);margin-inline-end:4px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:5px;vertical-align:middle}
-.quick{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.quick input{flex:1 1 160px;width:auto}.quick select{flex:0 1 150px;width:auto}
-.done-toggle{margin-top:8px;font-size:14px}
-.visit{border-inline-start:7px solid var(--c);padding:4px 0 18px 16px;margin-bottom:18px}
-.visit h3{font-size:18px}
-.visit .vt{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.visit p{margin:6px 0;white-space:pre-wrap}
-.visit .lbl{font-size:13px;font-weight:600;color:var(--mute);margin-top:8px}
-.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0}
-.strip button{flex:none;scroll-snap-align:start;padding:0;border:0;min-height:0;border-radius:10px;overflow:hidden;width:120px;height:90px;background:var(--card)}
-.strip img{width:100%;height:100%;object-fit:cover;display:block}
+#vObra{padding-bottom:110px}
+.ohead{padding:18px 0 14px}
+.ohead h1{font-size:clamp(26px,5vw,40px)}
 .info{font-size:14px;color:var(--mute);margin-top:6px}
-.info a{color:inherit}
+.chipsys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chipsys span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:6px 0 16px}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);font-weight:700;display:flex;align-items:center;justify-content:center}
+.more summary::-webkit-details-marker{display:none}
+.more .menu{position:absolute;right:0;top:50px;z-index:4;background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:6px;display:grid;min-width:210px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+.more .menu button{border:0;text-align:start;background:none}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;position:sticky;top:60px;z-index:3}
+.tabs button{flex:1;border:0;background:none;min-height:42px;border-radius:10px;font-size:15px;padding:0 6px}
+.tabs button[aria-selected=true]{background:var(--sf);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.panel{padding-top:18px}
+.sys{background:var(--sf);border:1.5px solid var(--line);border-radius:18px;padding:16px 12px 18px;margin-bottom:12px}
+.sys .sh2{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 14px}
+.sys h3{font-size:18px}
+.sys .pp{font-weight:800}
+.pend{list-style:none;margin:0;padding:0;background:var(--sf);border:1.5px solid var(--line);border-radius:18px}
+.pend li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pend li:last-child{border-bottom:0}
+.pend input[type=checkbox]{width:24px;height:24px;min-height:0;margin-top:2px;flex:none;accent-color:var(--green)}
+.pend .t{flex:1}
+.pend .meta{font-size:13px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--soft);margin-inline-end:4px}
+.age{font-weight:700;color:var(--mute)}.age.old{color:var(--red)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:5px;vertical-align:middle}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick input{grid-column:1/-1}.quick button{grid-column:1/-1}
+@media(min-width:700px){.quick{grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,1fr)) auto}.quick input,.quick button{grid-column:auto}}
+.visit{background:var(--sf);border:1.5px solid var(--line);border-inline-start:7px solid var(--c);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.visit h3{font-size:17px}
+.visit .vt{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.visit .vb{display:flex;gap:4px;flex:none}
+.visit .vb button{min-height:38px;padding:0 10px;font-size:14px}
+.visit p{margin:4px 0;white-space:pre-wrap}
+.visit .lbl{font-size:12px;font-weight:700;color:var(--mute);margin-top:10px;text-transform:none}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}
+.strip button{padding:0;border:0;min-height:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.fab{position:fixed;right:16px;bottom:18px;z-index:6;min-height:56px;padding:0 22px;border-radius:28px;background:var(--amber);border-color:var(--amber);color:#111;box-shadow:0 8px 24px rgb(0 0 0/.25);font-size:16px}
+.emptyp{background:var(--sf);border:1.5px dashed var(--line);border-radius:18px;padding:20px;text-align:center;color:var(--mute)}
 </style>
 <main class="wrap" id="vObra" hidden></main>
+<button type="button" class="fab" id="fab" hidden>+ Registrar visita</button>
 
 <style>
-dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 24px);background:var(--sf);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.55)}
 dialog form,dialog .in{padding:20px}
-dialog h2{font-size:26px;margin-bottom:4px}
-.dfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:20px;position:sticky;bottom:0;background:var(--bg);padding-top:10px}
+dialog h2{font-size:24px;margin-bottom:4px}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:20px;position:sticky;bottom:0;background:var(--sf);padding:10px 0 2px}
 .dfoot .l{margin-inline-end:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
-fieldset{border:0;padding:0;margin:16px 0 0}
+fieldset{border:0;padding:0;margin:18px 0 0}
 legend{font-weight:800;font-size:17px;padding:0}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:6px;margin-top:6px}
 .prow button{padding:0}
 @media(max-width:480px){.prow{grid-template-columns:minmax(0,1fr) 44px}.prow select{grid-column:1}}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
-.ph{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--card);display:grid;place-items:center;font-size:12px;color:var(--mute);text-align:center}
+.ph{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-size:12px;color:var(--mute);text-align:center}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph button{position:absolute;top:4px;right:4px;min-height:0;width:30px;height:30px;padding:0;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff}
-.addph{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:2px dashed var(--line);border-radius:10px;font-weight:600;cursor:pointer;margin-top:8px}
+.addph{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px dashed var(--line);border-radius:12px;font-weight:700;cursor:pointer;margin-top:8px}
 .addph input{position:absolute;opacity:0;width:1px;height:1px}
-.range{display:flex;gap:12px;align-items:center}.range input{padding:0;border:0}.range output{font-weight:800;width:4ch;text-align:end}
+.range{display:flex;gap:12px;align-items:center}.range input{padding:0;border:0;min-height:30px;accent-color:var(--ink)}.range output{font-weight:800;width:4ch;text-align:end}
 .checks label{display:flex;gap:10px;font-weight:400;font-size:15px;margin:8px 0;align-items:flex-start}
 .checks input{width:20px;height:20px;min-height:0;flex:none;margin-top:3px}
+.sysck{display:flex;flex-wrap:wrap;gap:8px}
+.sysck label{display:flex;gap:8px;align-items:center;margin:0;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700}
+.sysck input{width:20px;height:20px;min-height:0;accent-color:var(--ink)}
 .sendrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.sendrow a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);color:inherit;text-decoration:none;font-weight:600}
-.sendrow a.pri{background:var(--ink);color:var(--bg)}
+.sendrow a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);color:inherit;text-decoration:none;font-weight:700}
+.sendrow a.pri{background:var(--ink);color:var(--sf)}
 #lb{width:min(1100px,100vw);background:#000;color:#fff}
 #lb .in{padding:8px;display:grid;gap:8px}
 #lb img{max-width:100%;max-height:calc(100dvh - 110px);margin:0 auto;display:block;object-fit:contain}
 #lb .dfoot{background:#000;justify-content:space-between;margin:0}
-#lb button{border-color:#fff;background:#000;color:#fff}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+#lb button{border-color:#555;background:#000;color:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--sf);padding:10px 18px;border-radius:22px;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 </style>
 
 <dialog id="dObra"><form id="fObra">
   <h2 id="dObraT">Nueva obra</h2>
   <label for="oNombre">Nombre de la obra o villa *</label><input id="oNombre" required placeholder="Villa Arrecife 11">
+  <label>Sistemas que incluye</label>
+  <div class="sysck" id="oSis"></div>
   <div class="two">
     <div><label for="oCliente">Cliente</label><input id="oCliente"></div>
     <div><label for="oUbic">Ubicación</label><input id="oUbic" placeholder="Cap Cana, Punta Cana"></div>
@@ -189,8 +233,8 @@ legend{font-weight:800;font-size:17px;padding:0}
     <div><label for="oEmailOf">Correo de oficina o compras</label><input id="oEmailOf" type="email"></div>
     <div><label for="oInicio">Fecha de inicio</label><input id="oInicio" type="date"></div>
   </div>
-  <label for="oNotas">Notas</label><textarea id="oNotas" placeholder="Alcance, sistemas incluidos, acceso a la obra…"></textarea>
-  <div class="dfoot"><button type="button" class="ghost l warn" id="bDelObra" hidden>Eliminar obra</button><button type="button" data-close>Cancelar</button><button class="pri">Guardar</button></div>
+  <label for="oNotas">Notas</label><textarea id="oNotas" placeholder="Alcance, acceso a la obra, acuerdos…"></textarea>
+  <div class="dfoot"><button type="button" class="ghost danger l" id="bDelObra" hidden>Eliminar obra</button><button type="button" data-close>Cancelar</button><button class="pri">Guardar</button></div>
 </form></dialog>
 
 <dialog id="dVis"><form id="fVis">
@@ -198,24 +242,25 @@ legend{font-weight:800;font-size:17px;padding:0}
   <div class="mute small" id="dVisO"></div>
   <div class="two">
     <div><label for="vFecha">Fecha</label><input id="vFecha" type="date" required></div>
+    <div><label for="vSis">Sistema</label><select id="vSis"></select></div>
     <div><label for="vEtapa">Etapa trabajada</label><select id="vEtapa"></select></div>
     <div><label for="vEstado">Estado de la etapa tras la visita</label><select id="vEstado"></select></div>
-    <div><label for="vAvance">Avance de la etapa</label><div class="range"><input id="vAvance" type="range" min="0" max="100" step="5" value="0"><output id="vAvO">0%</output></div></div>
   </div>
+  <label for="vAvance">Avance de la etapa</label><div class="range"><input id="vAvance" type="range" min="0" max="100" step="5" value="0"><output id="vAvO">0%</output></div>
   <label for="vPersonal">Personal en la visita</label><input id="vPersonal" placeholder="Técnicos de Sinergia y del tercero">
   <label for="vTrabajo">Trabajo realizado</label><textarea id="vTrabajo" placeholder="Qué se hizo, en qué áreas, cuántos puntos…"></textarea>
   <label for="vObs">Observaciones</label><textarea id="vObs" placeholder="Problemas encontrados, cambios en obra, acuerdos…"></textarea>
   <fieldset><legend>Lo que falta para avanzar</legend>
-    <div class="mute small">Cada faltante queda en la lista de pendientes de la obra y puede ir en el correo.</div>
+    <div class="mute small">Cada faltante queda en la lista de la obra y puede ir en el correo o en el reporte.</div>
     <div id="vPend"></div>
     <button type="button" id="bAddP" style="margin-top:8px">Añadir faltante</button>
   </fieldset>
   <fieldset><legend>Fotos</legend>
     <div class="photos" id="vFotos"></div>
-    <label class="addph" id="addPh">Tomar o elegir fotos<input id="vFile" type="file" accept="image/*" multiple></label>
-    <div class="mute small" id="phNote"></div>
+    <label class="addph">Tomar o elegir fotos<input id="vFile" type="file" accept="image/*" multiple></label>
+    <div class="mute small">Las fotos se reducen a 1600 px y se guardan en el teléfono.</div>
   </fieldset>
-  <div class="dfoot"><button type="button" class="ghost l warn" id="bDelVis" hidden>Eliminar visita</button><button type="button" data-close>Cancelar</button><button class="pri" id="bSaveVis">Guardar visita</button></div>
+  <div class="dfoot"><button type="button" class="ghost danger l" id="bDelVis" hidden>Eliminar visita</button><button type="button" data-close>Cancelar</button><button class="pri" id="bSaveVis">Guardar visita</button></div>
 </form></dialog>
 
 <dialog id="dEt"><form id="fEt">
@@ -226,16 +271,34 @@ legend{font-weight:800;font-size:17px;padding:0}
   <div class="dfoot"><button type="button" data-close>Cancelar</button><button class="pri">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dPdf"><div class="in">
+  <h2>Reporte en PDF</h2>
+  <div class="mute small" id="pdfO"></div>
+  <div class="two">
+    <div><label for="pAlc">Qué incluir</label><select id="pAlc"><option value="todo">Toda la obra</option><option value="rango">Visitas entre dos fechas</option><option value="ultima">Solo la última visita</option><option value="visita" hidden>Una visita</option></select></div>
+    <div><label for="pSis">Sistema</label><select id="pSis"></select></div>
+    <div id="pR1" hidden><label for="pDesde">Desde</label><input id="pDesde" type="date"></div>
+    <div id="pR2" hidden><label for="pHasta">Hasta</label><input id="pHasta" type="date"></div>
+  </div>
+  <div class="checks" style="margin-top:10px">
+    <label><input type="checkbox" id="pFotos" checked><span>Incluir fotos</span></label>
+    <label><input type="checkbox" id="pFalt" checked><span>Incluir faltantes abiertos</span></label>
+  </div>
+  <div class="small" id="pMsg" style="margin-top:8px"></div>
+  <div class="sendrow" id="pOut" hidden><button type="button" class="pri" id="pShare">Compartir PDF</button><button type="button" id="pDown">Guardar en el teléfono</button></div>
+  <div class="dfoot"><button type="button" data-close>Cerrar</button><button type="button" class="pri" id="pGen">Crear PDF</button></div>
+</div></dialog>
+
 <dialog id="dMail"><div class="in">
   <h2>Correo de faltantes</h2>
-  <div class="mute small">Prepara el texto aquí y envíalo desde tu correo. La app no envía nada por sí sola. Sin señal, Gmail lo deja en la bandeja de salida.</div>
+  <div class="mute small">Prepara el texto aquí y envíalo desde tu correo. La app no envía nada sola. Sin señal, Gmail lo deja en la bandeja de salida.</div>
   <div class="two">
     <div><label for="mPara">Para</label><select id="mPara"><option value="tercero">Tercero de canalización</option><option value="cliente">Cliente</option><option value="oficina">Oficina o compras</option><option value="otro">Otro</option></select></div>
     <div><label for="mEmail">Correo</label><input id="mEmail" type="email"></div>
   </div>
   <label>Faltantes a incluir</label>
   <div class="checks" id="mItems"></div>
-  <label class="checks" style="margin:0"><span style="display:flex;gap:10px"><input type="checkbox" id="mResumen" checked> Incluir el estado de las etapas</span></label>
+  <div class="checks"><label><input type="checkbox" id="mResumen" checked><span>Incluir el avance por sistema</span></label></div>
   <label for="mAsunto">Asunto</label><input id="mAsunto">
   <label for="mCuerpo">Mensaje</label><textarea id="mCuerpo" style="min-height:220px"></textarea>
   <label for="mFirma">Firma</label><textarea id="mFirma" style="min-height:60px"></textarea>
@@ -264,7 +327,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 
 <dialog id="dConf"><div class="in">
   <h2 id="cT">¿Seguro?</h2><p id="cM" class="mute"></p>
-  <div class="dfoot"><button type="button" data-close>Cancelar</button><button type="button" class="pri" id="cOk" style="background:var(--red);border-color:var(--red)">Eliminar</button></div>
+  <div class="dfoot"><button type="button" data-close>Cancelar</button><button type="button" class="pri" id="cOk" style="background:var(--red);border-color:var(--red);color:#fff">Eliminar</button></div>
 </div></dialog>
 
 <dialog id="lb"><div class="in">
@@ -277,23 +340,27 @@ legend{font-weight:800;font-size:17px;padding:0}
 <script>
 {
 const ET=[
-  {k:'canal',n:'Canalización',sh:'Canaliz.',c:'var(--amber)'},
-  {k:'cable',n:'Cableado',sh:'Cableado',c:'var(--blue)'},
-  {k:'rack',n:'Rack y equipos',sh:'Rack',c:'var(--red)'},
-  {k:'config',n:'Configuración',sh:'Config.',c:'var(--green)'}];
+  {k:'canal',n:'Canalización',sh:'Canaliz.',c:'var(--amber)',rgb:[255,180,0]},
+  {k:'cable',n:'Cableado',sh:'Cableado',c:'var(--blue)',rgb:[10,92,255]},
+  {k:'rack',n:'Instalación de equipos',sh:'Equipos',c:'var(--red)',rgb:[230,38,31]},
+  {k:'config',n:'Configuración',sh:'Config.',c:'var(--green)',rgb:[0,160,90]}];
+const SIS=[{k:'data',n:'Data / CCTV'},{k:'domo',n:'Domótica'},{k:'sonido',n:'Sonido'}];
 const EST={pendiente:'Sin iniciar',proceso:'En proceso',bloqueada:'Bloqueada',lista:'Completada'};
 const RESP={tercero:'Tercero',cliente:'Cliente',oficina:'Oficina',equipo:'Equipo Sinergia'};
+const JSPDF='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const etOf=k=>ET.find(e=>e.k===k)||ET[0];
+const sisN=k=>SIS.find(s=>s.k===k)?.n||'';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
 const fd=(s,o={day:'numeric',month:'short'})=>{const d=pd(s);return d?d.toLocaleDateString('es-DO',o):''};
+const dias=s=>{const d=pd(s);return d?Math.max(0,Math.round((pd(today())-d)/864e5)):0};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-let obras=[],visitas=[],pend=[],ready=false,view={v:'list'},filtro='todas',showDone=false;
+let obras=[],visitas=[],pend=[],ready=false,view={v:'list',tab:'avance'},filtro='todas',showDone=false;
 let firma='Narciso Rojas\nSinergia Networks',lastBak=0;
 
-/* ---- almacenamiento en el teléfono (IndexedDB) ---- */
+/* ---- almacenamiento en el teléfono ---- */
 const STORES=['obras','visitas','pendientes','fotos','ajustes'];
 let idb;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('control-obras',1);
@@ -306,117 +373,136 @@ const getK=(s,id)=>tx(s,'readonly',st=>st.get(id));
 const LIST={obras:()=>obras,visitas:()=>visitas,pendientes:()=>pend};
 function mem(col,o,remove){const set={obras:v=>obras=v,visitas:v=>visitas=v,pendientes:v=>pend=v}[col];if(!set)return;
   const l=LIST[col]().filter(x=>x.id!==(remove||o.id));if(!remove)l.push(o);set(l)}
-async function put(col,o){try{await tx(col,'readwrite',s=>s.put(JSON.parse(JSON.stringify(o))));mem(col,o);askPersist();render()}catch(e){toast('No se pudo guardar: '+(e.message||e));throw e}}
+async function put(col,o,quiet){try{await tx(col,'readwrite',s=>s.put(JSON.parse(JSON.stringify(o))));mem(col,o);askPersist();if(!quiet)render()}catch(e){toast('No se pudo guardar: '+(e.message||e));throw e}}
 async function patch(col,id,p){const cur=LIST[col]().find(x=>x.id===id)||await getK(col,id);if(!cur)return;await put(col,Object.assign({},cur,p))}
-async function del(col,id){try{await tx(col,'readwrite',s=>s.delete(id));mem(col,null,id);render()}catch(e){toast('No se pudo eliminar');throw e}}
+async function del(col,id){try{await tx(col,'readwrite',s=>s.delete(id));mem(col,null,id)}catch(e){toast('No se pudo eliminar');throw e}}
 const setAj=(id,v)=>tx('ajustes','readwrite',s=>s.put({id,v})).catch(()=>{});
 const getAj=async id=>(await getK('ajustes',id).catch(()=>null))?.v;
 let persistAsked=false;
 function askPersist(){if(persistAsked)return;persistAsked=true;navigator.storage?.persist?.().catch(()=>{})}
-
-/* fotos guardadas como archivos en el teléfono */
 const urls=new Map();
 async function putFoto(blob){const id='f'+uid();await tx('fotos','readwrite',s=>s.put({id,blob,type:blob.type||'image/jpeg'}));return id}
 async function delFoto(id){urls.has(id)&&URL.revokeObjectURL(urls.get(id));urls.delete(id);await tx('fotos','readwrite',s=>s.delete(id)).catch(()=>{})}
-async function fotoURL(id){if(urls.has(id))return urls.get(id);const r=await getK('fotos',id).catch(()=>null);if(!r)return '';const u=URL.createObjectURL(r.blob);urls.set(id,u);return u}
+async function fotoBlob(id){return (await getK('fotos',id).catch(()=>null))?.blob||null}
+async function fotoURL(id){if(urls.has(id))return urls.get(id);const b=await fotoBlob(id);if(!b)return '';const u=URL.createObjectURL(b);urls.set(id,u);return u}
 function hydrate(root=document){root.querySelectorAll('img[data-fid]:not([src])').forEach(async i=>{const u=await fotoURL(i.dataset.fid);if(u)i.src=u;else i.alt='Foto no encontrada'})}
 const img=id=>`<img data-fid="${esc(id)}" alt="" loading="lazy">`;
 
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
-function etapas(o){const r={};ET.forEach(e=>r[e.k]=Object.assign({estado:'pendiente',avance:0},o?.etapas?.[e.k]));return r}
-function metro(o,big,click){
-  const s=etapas(o);
-  return `<div class="metro${big?' big':''}">`+ET.map(e=>{const x=s[e.k],on=x.estado!=='pendiente';
+/* ---- avance por sistema ---- */
+const sisOf=o=>{const l=(o?.sistemas||[]).filter(k=>SIS.some(s=>s.k===k));return l.length?l:SIS.map(s=>s.k)};
+function etapas(o,s){const r={};ET.forEach(e=>r[e.k]=Object.assign({estado:'pendiente',avance:0},o?.sist?.[s]?.[e.k]));return r}
+const pctE=x=>x.estado==='lista'?100:x.estado==='pendiente'?0:(x.avance||0);
+const pctS=(o,s)=>{const e=etapas(o,s);return Math.round(ET.reduce((a,x)=>a+pctE(e[x.k]),0)/ET.length)};
+const pctO=o=>{const l=sisOf(o);return Math.round(l.reduce((a,s)=>a+pctS(o,s),0)/l.length)};
+function actual(o,s){const e=etapas(o,s);const b=ET.find(x=>e[x.k].estado==='bloqueada');if(b)return b.n+' bloqueada';
+  const p=ET.filter(x=>e[x.k].estado==='proceso').pop();if(p)return p.n+' en proceso';
+  const n=ET.find(x=>e[x.k].estado!=='lista');return n?'Sigue: '+n.n:'Completado'}
+const terminada=o=>sisOf(o).every(s=>ET.every(e=>etapas(o,s)[e.k].estado==='lista'));
+const bloq=o=>sisOf(o).some(s=>ET.some(e=>etapas(o,s)[e.k].estado==='bloqueada'));
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function metro(o,s,click){
+  const st=etapas(o,s);
+  return `<div class="metro">`+ET.map(e=>{const x=st[e.k],on=x.estado!=='pendiente';
     const mark=x.estado==='lista'?'✓':x.estado==='bloqueada'?'!':on?(x.avance||0):'';
-    const tag=click?'button type="button" data-et="'+e.k+'"':'div';
+    const tag=click?`button type="button" data-et="${s}|${e.k}"`:'div';
     return `<${tag} class="st ${x.estado}${on?' on':''}" style="--c:${e.c}"><span class="dot">${esc(mark)}</span><span class="n"><span class="l">${e.n}</span><span class="sh">${e.sh}</span></span><span class="s">${EST[x.estado]}${x.estado==='proceso'||x.estado==='bloqueada'?' · '+(x.avance||0)+'%':''}</span></${click?'button':'div'}>`}).join('')+'</div>';
 }
+function mini(o,s){const e=etapas(o,s);return `<div class="srow"><span class="sn">${sisN(s)}</span><div class="mbar">${ET.map(x=>`<i class="${e[x.k].estado}" style="--c:${x.c};--p:${pctE(e[x.k])}%"></i>`).join('')}</div><span class="sp">${pctS(o,s)}%</span><span class="cur">${esc(actual(o,s))}</span></div>`}
 const vOf=id=>visitas.filter(v=>v.obraId===id).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.creado||0)-(a.creado||0));
 const pOf=(id,open=true)=>pend.filter(p=>p.obraId===id&&(open?p.abierto:!p.abierto)).sort((a,b)=>(a.creado||0)-(b.creado||0));
-const terminada=o=>ET.every(e=>etapas(o)[e.k].estado==='lista');
-const bloq=o=>ET.some(e=>etapas(o)[e.k].estado==='bloqueada');
+const cur=()=>obras.find(x=>x.id===view.id);
 
+/* ---- lista ---- */
 function renderStats(){
   const act=obras.filter(o=>!terminada(o)).length,ab=pend.filter(p=>p.abierto).length,bl=obras.filter(bloq).length;
-  $('stats').innerHTML=obras.length?`<div><b>${act}</b>obras en curso</div><div><b>${ab}</b>faltantes abiertos</div><div><b>${bl}</b>obras con etapa bloqueada</div>`:'';
+  $('stats').innerHTML=obras.length?`<div><b>${act}</b>obras en curso</div><div><b>${ab}</b>faltantes abiertos</div><div class="${bl?'w':''}"><b>${bl}</b>con bloqueos</div>`:'';
 }
-function renderBak(){const dias=lastBak?Math.floor((Date.now()-lastBak)/864e5):null;const need=obras.length&&(dias===null||dias>=7);
-  $('bak').hidden=!need;if(need)$('bakT').textContent=dias===null?'Aún no has guardado un respaldo de tus obras.':'Tu último respaldo fue hace '+dias+' días.'}
+function renderBak(){const d=lastBak?Math.floor((Date.now()-lastBak)/864e5):null;const need=obras.length&&(d===null||d>=7);
+  $('bak').hidden=!need;if(need)$('bakT').textContent=d===null?'Aún no has guardado un respaldo de tus obras.':'Tu último respaldo fue hace '+d+' días.'}
 function renderList(){
   renderStats();renderBak();
-  $('tools').hidden=!obras.length;
-  $('empty').hidden=!(ready&&!obras.length);
-  if(ready)$('status').hidden=true;
+  $('tools').hidden=!obras.length;$('empty').hidden=!(ready&&!obras.length);if(ready)$('status').hidden=true;
   const q=$('q').value.trim().toLowerCase();
   const list=obras.filter(o=>(!q||(o.nombre+' '+(o.cliente||'')+' '+(o.ubicacion||'')).toLowerCase().includes(q))
     &&(filtro==='todas'||(filtro==='activas'&&!terminada(o))||(filtro==='bloq'&&bloq(o))||(filtro==='listas'&&terminada(o))))
     .map(o=>({o,ult:vOf(o.id)[0]})).sort((a,b)=>(b.ult?.fecha||b.o.inicio||'').localeCompare(a.ult?.fecha||a.o.inicio||''));
   $('grid').innerHTML=list.map(({o,ult})=>{const n=pOf(o.id).length;
-    return `<article class="card" tabindex="0" data-obra="${esc(o.id)}"><div><h2>${esc(o.nombre)}</h2><div class="mute small">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div></div>${metro(o)}<div class="foot"><span>${ult?'Última visita: '+esc(fd(ult.fecha,{weekday:'short',day:'numeric',month:'short'})):'Sin visitas'}</span><span class="${n?'warn':''}">${n?n+(n===1?' faltante':' faltantes'):'Sin faltantes'}</span></div></article>`}).join('')
+    return `<article class="card" tabindex="0" data-obra="${esc(o.id)}"><div class="top"><div><h2>${esc(o.nombre)}</h2><div class="mute small">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div></div><div class="pct">${pctO(o)}%<small>avance</small></div></div>
+    ${sisOf(o).map(s=>mini(o,s)).join('')}
+    <div class="foot"><span>${ult?'Última visita: '+esc(fd(ult.fecha,{weekday:'short',day:'numeric',month:'short'})):'Sin visitas'}</span><span class="${n?'warn':''}">${n?n+(n===1?' faltante':' faltantes'):'Sin faltantes'}</span></div></article>`}).join('')
     ||(obras.length?'<p class="mute">Ninguna obra coincide.</p>':'');
 }
 
+/* ---- obra ---- */
+function pli(p){const e=etOf(p.etapa),d=dias(p.fecha);
+  return `<li><input type="checkbox" data-p="${esc(p.id)}" ${p.abierto?'':'checked'} aria-label="Marcar resuelto"><div class="t">${esc(p.texto)}<div class="meta"><span class="tag">${esc(RESP[p.resp]||'—')}</span>${p.sistema?esc(sisN(p.sistema))+' · ':''}<span class="sw" style="--c:${e.c}"></span>${e.n}${p.abierto?` · <span class="age${d>=7?' old':''}">${d===0?'desde hoy':d===1?'hace 1 día':'hace '+d+' días'}</span>`:''}${p.pedido?' · correo preparado '+esc(fd(p.pedido)):''}${!p.abierto&&p.resuelto?' · resuelto '+esc(fd(p.resuelto)):''}</div></div></li>`}
 function renderObra(){
-  const o=obras.find(x=>x.id===view.id);
+  const o=cur();
   if(!o){if(ready){view={v:'list'};show()}return}
-  const vs=vOf(o.id),ab=pOf(o.id),ce=pOf(o.id,false);
-  const opts=ET.map(e=>`<option value="${e.k}">${e.n}</option>`).join('');
-  const pli=p=>{const e=etOf(p.etapa);return `<li><input type="checkbox" data-p="${esc(p.id)}" ${p.abierto?'':'checked'} aria-label="Marcar resuelto"><div class="t">${esc(p.texto)}<div class="meta"><span class="tag">${esc(RESP[p.resp]||'—')}</span><span class="sw" style="--c:${e.c}"></span>${e.n} · ${esc(fd(p.fecha))}${p.pedido?' · correo preparado '+esc(fd(p.pedido)):''}${!p.abierto&&p.resuelto?' · resuelto '+esc(fd(p.resuelto)):''}</div></div></li>`};
+  const vs=vOf(o.id),ab=pOf(o.id),ce=pOf(o.id,false),ss=sisOf(o);
+  const sel=(id,obj,lbl)=>`<select id="${id}" aria-label="${lbl}">${obj.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`;
   const info=[o.contacto&&'Contacto: '+esc(o.contacto),o.emailCliente&&esc(o.emailCliente),o.tercero&&'Canalización: '+esc(o.tercero),o.emailTercero&&esc(o.emailTercero)].filter(Boolean).join(' · ');
-  $('vObra').innerHTML=`<button type="button" class="ghost back" id="bBack">← Todas las obras</button>
-  <div class="ohead"><div><h1>${esc(o.nombre)}</h1><div class="mute">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div>${info?`<div class="info">${info}</div>`:''}${o.notas?`<div class="info" style="white-space:pre-wrap">${esc(o.notas)}</div>`:''}</div>
-  <div class="acts"><button type="button" class="pri" id="bVis">Registrar visita</button><button type="button" id="bMail">Correo de faltantes</button><button type="button" id="bRes">Copiar resumen</button><button type="button" id="bEdit">Editar obra</button></div></div>
-  <div class="bigline">${metro(o,true,true)}<div class="mute small" style="margin-top:10px">Toca una etapa para ajustar su estado.</div></div>
-  <div class="cols">
-    <section><h2>Faltantes (${ab.length})</h2>
-      <ul class="pend">${ab.map(pli).join('')||'<li class="mute">No hay nada pendiente.</li>'}</ul>
-      <form class="quick" id="fQuick"><input id="qTxt" placeholder="Nuevo faltante" aria-label="Nuevo faltante"><select id="qResp" aria-label="Responsable">${Object.entries(RESP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="qEt" aria-label="Etapa">${opts}</select><button>Añadir</button></form>
-      ${ce.length?`<button type="button" class="ghost done-toggle" id="bDone">${showDone?'Ocultar':'Ver'} resueltos (${ce.length})</button>${showDone?`<ul class="pend">${ce.map(pli).join('')}</ul>`:''}`:''}
-    </section>
-    <section><h2>Visitas (${vs.length})</h2>
-      ${vs.map(v=>{const e=etOf(v.etapa);const pv=pend.filter(p=>p.visitaId===v.id);
-        return `<article class="visit" style="--c:${e.c}"><div class="vt"><div><h3>${esc(fd(v.fecha,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="small mute"><span class="sw" style="--c:${e.c}"></span>${e.n} · ${EST[v.estado]||''} · ${v.avance||0}%${v.personal?' · '+esc(v.personal):''}</div></div><button type="button" class="ghost" data-ev="${esc(v.id)}">Editar</button></div>
-        ${v.trabajo?`<div class="lbl">Trabajo realizado</div><p>${esc(v.trabajo)}</p>`:''}
-        ${v.obs?`<div class="lbl">Observaciones</div><p>${esc(v.obs)}</p>`:''}
-        ${pv.length?`<div class="lbl">Faltantes anotados</div><p>${pv.map(p=>(p.abierto?'○ ':'✓ ')+esc(p.texto)).join('\n')}</p>`:''}
-        ${(v.fotos||[]).length?`<div class="strip">${v.fotos.map((f,i)=>`<button type="button" data-lb="${esc(v.id)}" data-i="${i}" aria-label="Ver foto ${i+1}">${img(f.id)}</button>`).join('')}</div>`:''}
-        </article>`}).join('')||'<p class="mute">Aún no hay visitas. Registra la primera con el botón de arriba.</p>'}
-    </section>
-  </div>`;
+  const t=view.tab||'avance';
+  let body='';
+  if(t==='avance')body=ss.map(s=>`<section class="sys"><div class="sh2"><h3>${sisN(s)}</h3><span class="pp">${pctS(o,s)}%</span></div>${metro(o,s,true)}</section>`).join('')+'<p class="mute small">Toca una etapa para ajustar su estado sin registrar visita.</p>';
+  if(t==='falt')body=`${ab.length?`<ul class="pend">${ab.map(pli).join('')}</ul>`:'<div class="emptyp">No hay nada pendiente.</div>'}
+    <form class="quick" id="fQuick"><input id="qTxt" placeholder="Nuevo faltante" aria-label="Nuevo faltante">${sel('qResp',Object.entries(RESP),'Responsable')}${sel('qSis',ss.map(s=>[s,sisN(s)]),'Sistema')}${sel('qEt',ET.map(e=>[e.k,e.n]),'Etapa')}<button class="pri">Añadir</button></form>
+    ${ce.length?`<button type="button" class="ghost" id="bDone" style="margin-top:10px">${showDone?'Ocultar':'Ver'} resueltos (${ce.length})</button>${showDone?`<ul class="pend">${ce.map(pli).join('')}</ul>`:''}`:''}`;
+  if(t==='vis')body=vs.map(v=>{const e=etOf(v.etapa);const pv=pend.filter(p=>p.visitaId===v.id);
+    return `<article class="visit" style="--c:${e.c}"><div class="vt"><div><h3>${esc(fd(v.fecha,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="small mute">${v.sistema?esc(sisN(v.sistema))+' · ':''}${e.n} · ${EST[v.estado]||''} · ${v.avance||0}%${v.personal?' · '+esc(v.personal):''}</div></div><div class="vb"><button type="button" data-pv="${esc(v.id)}">PDF</button><button type="button" data-ev="${esc(v.id)}">Editar</button></div></div>
+    ${v.trabajo?`<div class="lbl">Trabajo realizado</div><p>${esc(v.trabajo)}</p>`:''}
+    ${v.obs?`<div class="lbl">Observaciones</div><p>${esc(v.obs)}</p>`:''}
+    ${pv.length?`<div class="lbl">Faltantes anotados</div><p>${pv.map(p=>(p.abierto?'○ ':'✓ ')+esc(p.texto)).join('\n')}</p>`:''}
+    ${(v.fotos||[]).length?`<div class="strip">${v.fotos.map((f,i)=>`<button type="button" data-lb="${esc(v.id)}" data-i="${i}" aria-label="Ver foto ${i+1}">${img(f.id)}</button>`).join('')}</div>`:''}
+    </article>`}).join('')||'<div class="emptyp">Aún no hay visitas. Registra la primera con el botón amarillo.</div>';
+  $('vObra').innerHTML=`<div class="ohead"><h1>${esc(o.nombre)}</h1><div class="mute">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div>${info?`<div class="info">${info}</div>`:''}${o.notas?`<div class="info" style="white-space:pre-wrap">${esc(o.notas)}</div>`:''}
+    <div class="chipsys">${ss.map(s=>`<span>${sisN(s)} · ${pctS(o,s)}%</span>`).join('')}</div></div>
+  <div class="acts"><button type="button" class="pri" id="bPdf">Reporte PDF</button><button type="button" id="bMail">Correo</button>
+    <details class="more"><summary>Más opciones</summary><div class="menu"><button type="button" id="bRes">Compartir resumen</button><button type="button" id="bEdit">Editar obra</button><button type="button" class="danger" id="bDel">Eliminar obra</button></div></details></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="avance" aria-selected="${t==='avance'}">Avance</button><button type="button" role="tab" data-tab="falt" aria-selected="${t==='falt'}">Faltantes (${ab.length})</button><button type="button" role="tab" data-tab="vis" aria-selected="${t==='vis'}">Visitas (${vs.length})</button></div>
+  <div class="panel">${body}</div>`;
   hydrate($('vObra'));
 }
 function show(){
-  $('vList').hidden=view.v!=='list';$('hero').hidden=view.v!=='list';$('vObra').hidden=view.v!=='obra';
-  if(view.v==='list')renderList();else renderObra();
+  const L=view.v==='list';
+  $('vList').hidden=!L;$('hero').hidden=!L;$('vObra').hidden=L;$('fab').hidden=L;$('bBack').hidden=L;$('logo').hidden=!L;
+  $('barT').textContent=L?'Control de obras':(cur()?.nombre||'Obra');
+  if(L)renderList();else renderObra();
 }
-function render(){if(!$('dVis').open||view.v!=='obra')show();else renderObra()}
+function render(){show()}
 
-/* ---- obra ---- */
+/* ---- formulario de obra ---- */
 const OF={oNombre:'nombre',oCliente:'cliente',oUbic:'ubicacion',oContacto:'contacto',oEmailCli:'emailCliente',oTercero:'tercero',oEmailTer:'emailTercero',oEmailOf:'emailOficina',oInicio:'inicio',oNotas:'notas'};
+$('oSis').innerHTML=SIS.map(s=>`<label><input type="checkbox" value="${s.k}" checked>${s.n}</label>`).join('');
 let editObra=null;
 function openObra(o){editObra=o||null;$('dObraT').textContent=o?'Editar obra':'Nueva obra';$('bDelObra').hidden=!o;
-  for(const[i,k]of Object.entries(OF))$(i).value=o?.[k]||(i==='oInicio'&&!o?today():'');$('dObra').showModal()}
+  for(const[i,k]of Object.entries(OF))$(i).value=o?.[k]||(i==='oInicio'&&!o?today():'');
+  const ss=o?sisOf(o):SIS.map(s=>s.k);$('oSis').querySelectorAll('input').forEach(i=>i.checked=ss.includes(i.value));$('dObra').showModal()}
 $('fObra').addEventListener('submit',async ev=>{ev.preventDefault();
-  const o=editObra?Object.assign({},editObra):{id:uid(),creado:Date.now(),etapas:etapas()};
+  const ss=[...$('oSis').querySelectorAll('input:checked')].map(i=>i.value);if(!ss.length)return toast('Marca al menos un sistema');
+  const o=editObra?Object.assign({},editObra):{id:uid(),creado:Date.now(),sist:{}};
   for(const[i,k]of Object.entries(OF))o[k]=$(i).value.trim();
-  await put('obras',o);$('dObra').close();view={v:'obra',id:o.id};show();toast('Obra guardada')});
-$('bDelObra').onclick=()=>confirmar('Eliminar obra',`Se borrarán la obra "${editObra.nombre}", sus visitas, faltantes y fotos. No se puede deshacer.`,async()=>{
-  const o=editObra;for(const v of vOf(o.id)){await borrarFotos(v.fotos);await del('visitas',v.id)}
+  o.sistemas=ss;o.sist=Object.assign({},o.sist);ss.forEach(s=>o.sist[s]=o.sist[s]||{});
+  await put('obras',o);$('dObra').close();if(!editObra)go(o.id);else show();toast('Obra guardada')});
+function borrarObra(o){confirmar('Eliminar obra',`Se borrarán la obra "${o.nombre}", sus ${vOf(o.id).length} visitas, sus faltantes y todas sus fotos. No se puede deshacer.`,async()=>{
+  for(const v of vOf(o.id)){await borrarFotos(v.fotos);await del('visitas',v.id)}
   for(const p of pend.filter(p=>p.obraId===o.id))await del('pendientes',p.id);
-  await del('obras',o.id);$('dObra').close();view={v:'list'};show();toast('Obra eliminada')});
+  await del('obras',o.id);$('dObra').open&&$('dObra').close();view={v:'list'};show();toast('Obra eliminada')})}
+$('bDelObra').onclick=()=>borrarObra(editObra);
 
-/* ---- etapa ---- */
+/* ---- etapa manual ---- */
 let etK=null;
 const estOpts=Object.entries(EST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('eEstado').innerHTML=estOpts;$('vEstado').innerHTML=estOpts;
 $('vEtapa').innerHTML=ET.map(e=>`<option value="${e.k}">${e.n}</option>`).join('');
 for(const[r,o]of[['eAvance','eAvO'],['vAvance','vAvO']])$(r).addEventListener('input',()=>$(o).textContent=$(r).value+'%');
-function openEt(k){const o=obras.find(x=>x.id===view.id),x=etapas(o)[k];etK=k;$('dEtT').textContent=etOf(k).n;$('eEstado').value=x.estado;$('eAvance').value=x.avance||0;$('eAvO').textContent=(x.avance||0)+'%';$('dEt').showModal()}
+function openEt(key){const [s,k]=key.split('|');const x=etapas(cur(),s)[k];etK=[s,k];$('dEtT').textContent=sisN(s)+' · '+etOf(k).n;$('eEstado').value=x.estado;$('eAvance').value=x.avance||0;$('eAvO').textContent=(x.avance||0)+'%';$('dEt').showModal()}
 $('eEstado').addEventListener('change',()=>{if($('eEstado').value==='lista'){$('eAvance').value=100;$('eAvO').textContent='100%'}});
-$('fEt').addEventListener('submit',async ev=>{ev.preventDefault();const o=obras.find(x=>x.id===view.id);const s=etapas(o);
-  s[etK]={estado:$('eEstado').value,avance:+$('eAvance').value,fecha:today()};await patch('obras',o.id,{etapas:s});$('dEt').close()});
+async function setEtapa(o,s,k,val){const n=Object.assign({},o.sist);n[s]=Object.assign({},n[s],{[k]:val});await patch('obras',o.id,{sist:n})}
+$('fEt').addEventListener('submit',async ev=>{ev.preventDefault();await setEtapa(cur(),etK[0],etK[1],{estado:$('eEstado').value,avance:+$('eAvance').value,fecha:today()});$('dEt').close()});
 
-/* ---- visita (con borrador automático: si el teléfono cierra la app al tomar una foto, no se pierde nada) ---- */
+/* ---- visita (con borrador automático) ---- */
 let editVis=null,fotos=[],nuevasFotos=[],quitadas=[];
 function prow(p={}){const d=document.createElement('div');d.className='prow';
   d.innerHTML=`<input placeholder="Ej.: tubería de 1&quot; hasta el rack" aria-label="Faltante" value="${esc(p.texto||'')}"><select aria-label="Responsable">${Object.entries(RESP).map(([k,v])=>`<option value="${k}"${p.resp===k?' selected':''}>${v}</option>`).join('')}</select><button type="button" aria-label="Quitar">×</button>`;
@@ -424,32 +510,31 @@ function prow(p={}){const d=document.createElement('div');d.className='prow';
 function drawFotos(){$('vFotos').innerHTML=fotos.map((f,i)=>`<div class="ph">${f.id?img(f.id):esc(f.st||'Guardando…')}${f.id?`<button type="button" data-rm="${i}" aria-label="Quitar foto">×</button>`:''}</div>`).join('');hydrate($('vFotos'))}
 $('vFotos').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const f=fotos.splice(+b.dataset.rm,1)[0];
   if(nuevasFotos.includes(f.id)){nuevasFotos=nuevasFotos.filter(x=>x!==f.id);delFoto(f.id)}else quitadas.push(f);drawFotos();saveDraft()});
+function fillEstado(){const x=etapas(cur(),$('vSis').value)[$('vEtapa').value];$('vEstado').value=x.estado==='pendiente'?'proceso':x.estado;$('vAvance').value=x.avance||0;$('vAvO').textContent=(x.avance||0)+'%'}
 function openVis(v,draft){
-  const o=obras.find(x=>x.id===view.id);editVis=v||null;quitadas=draft?.quitadas||[];nuevasFotos=draft?.nuevas||[];
+  const o=cur();editVis=v||null;quitadas=draft?.quitadas||[];nuevasFotos=draft?.nuevas||[];
   $('dVisT').textContent=v?'Editar visita':'Registrar visita';$('dVisO').textContent=o.nombre;$('bDelVis').hidden=!v;
-  const d=draft?.f||v||{};const s=etapas(o);
-  const et=d.etapa||ET.find(e=>s[e.k].estado!=='lista')?.k||'config';
-  $('vFecha').value=d.fecha||today();$('vEtapa').value=et;$('vEstado').value=d.estado||(s[et].estado==='pendiente'?'proceso':s[et].estado);
-  $('vAvance').value=d.avance??s[et].avance??0;$('vAvO').textContent=$('vAvance').value+'%';
-  $('vPersonal').value=d.personal||'';$('vTrabajo').value=d.trabajo||'';$('vObs').value=d.obs||'';
+  const ss=sisOf(o);$('vSis').innerHTML=ss.map(s=>`<option value="${s}">${sisN(s)}</option>`).join('');
+  const d=draft?.f||v||{};const s0=ss.includes(d.sistema)?d.sistema:ss[0];$('vSis').value=s0;
+  const st=etapas(o,s0);const et=d.etapa||ET.find(e=>st[e.k].estado!=='lista')?.k||'config';$('vEtapa').value=et;
+  if(d.estado){$('vEstado').value=d.estado;$('vAvance').value=d.avance||0;$('vAvO').textContent=(d.avance||0)+'%'}else fillEstado();
+  $('vFecha').value=d.fecha||today();$('vPersonal').value=d.personal||'';$('vTrabajo').value=d.trabajo||'';$('vObs').value=d.obs||'';
   $('vPend').innerHTML='';(draft?.p||[]).forEach(prow);if(!draft?.p?.length)prow({resp:et==='canal'?'tercero':'equipo'});
   fotos=(draft?.fotos||v?.fotos||[]).map(f=>({id:f.id}));drawFotos();
-  $('phNote').textContent='Las fotos se reducen a 1600 px y se guardan en el teléfono.';
   $('dVis').showModal();if(draft)toast('Recuperé la visita que estabas llenando');
 }
 function saveDraft(){if(!$('dVis').open)return;setAj('draft',{obra:view.id,edit:editVis?.id||null,nuevas:nuevasFotos,quitadas,fotos:fotos.filter(f=>f.id).map(f=>({id:f.id})),
-  f:{fecha:$('vFecha').value,etapa:$('vEtapa').value,estado:$('vEstado').value,avance:+$('vAvance').value,personal:$('vPersonal').value,trabajo:$('vTrabajo').value,obs:$('vObs').value},
+  f:{fecha:$('vFecha').value,sistema:$('vSis').value,etapa:$('vEtapa').value,estado:$('vEstado').value,avance:+$('vAvance').value,personal:$('vPersonal').value,trabajo:$('vTrabajo').value,obs:$('vObs').value},
   p:[...$('vPend').querySelectorAll('.prow')].map(r=>({texto:r.querySelector('input').value,resp:r.querySelector('select').value}))})}
 const clearDraft=()=>setAj('draft',null);
 $('dVis').addEventListener('input',saveDraft);$('dVis').addEventListener('change',saveDraft);
-$('vEtapa').addEventListener('change',()=>{const o=obras.find(x=>x.id===view.id),x=etapas(o)[$('vEtapa').value];
-  $('vEstado').value=x.estado==='pendiente'?'proceso':x.estado;$('vAvance').value=x.avance||0;$('vAvO').textContent=(x.avance||0)+'%'});
+$('vSis').addEventListener('change',fillEstado);$('vEtapa').addEventListener('change',fillEstado);
 $('vEstado').addEventListener('change',()=>{if($('vEstado').value==='lista'){$('vAvance').value=100;$('vAvO').textContent='100%'}});
 $('bAddP').onclick=()=>prow({resp:$('vEtapa').value==='canal'?'tercero':'equipo'}).querySelector('input').focus();
-async function shrink(f){
-  try{const b=await createImageBitmap(f,{imageOrientation:'from-image'});const k=Math.min(1,1600/Math.max(b.width,b.height));
-    const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-    const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(out)return out}catch(e){}
+async function bitmap(b){try{return await createImageBitmap(b,{imageOrientation:'from-image'})}catch(e){return await createImageBitmap(b)}}
+async function scaled(b,max,q){const bm=await bitmap(b);const k=Math.min(1,max/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return c}
+async function shrink(f){try{const c=await scaled(f,1600);const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(out)return out}catch(e){}
   if(/^image\/(jpeg|png|webp|gif)$/.test(f.type))return f;throw new Error('Formato no compatible')}
 $('vFile').addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';
   for(const f of files){const item={st:'Guardando…'};fotos.push(item);drawFotos();
@@ -460,33 +545,34 @@ $('dVis').addEventListener('cancel',()=>cancelVis());
 function cancelVis(){const ids=nuevasFotos;nuevasFotos=[];ids.forEach(delFoto);clearDraft()}
 $('fVis').addEventListener('submit',async ev=>{ev.preventDefault();
   if(fotos.some(f=>!f.id&&f.st==='Guardando…'))return toast('Espera a que terminen de guardarse las fotos');
-  const o=obras.find(x=>x.id===view.id);const b=$('bSaveVis');b.disabled=true;
+  const o=cur();const b=$('bSaveVis');b.disabled=true;
   try{
-    const v=Object.assign({},editVis||{id:uid(),obraId:o.id,creado:Date.now()},{fecha:$('vFecha').value||today(),etapa:$('vEtapa').value,estado:$('vEstado').value,avance:+$('vAvance').value,
+    const v=Object.assign({},editVis||{id:uid(),obraId:o.id,creado:Date.now()},{fecha:$('vFecha').value||today(),sistema:$('vSis').value,etapa:$('vEtapa').value,estado:$('vEstado').value,avance:+$('vAvance').value,
       personal:$('vPersonal').value.trim(),trabajo:$('vTrabajo').value.trim(),obs:$('vObs').value.trim(),fotos:fotos.filter(f=>f.id).map(f=>({id:f.id}))});
-    await put('visitas',v);
+    await put('visitas',v,true);
     for(const r of $('vPend').querySelectorAll('.prow')){const t=r.querySelector('input').value.trim();if(!t)continue;
-      await put('pendientes',{id:uid(),obraId:o.id,visitaId:v.id,texto:t,resp:r.querySelector('select').value,etapa:v.etapa,fecha:v.fecha,abierto:true,creado:Date.now()})}
-    const ult=vOf(o.id).filter(x=>x.etapa===v.etapa&&x.id!==v.id)[0];
-    if(!ult||(v.fecha>=ult.fecha)){const s=etapas(o);s[v.etapa]={estado:v.estado,avance:v.avance,fecha:v.fecha};await patch('obras',o.id,{etapas:s})}
-    await borrarFotos(quitadas);nuevasFotos=[];quitadas=[];await clearDraft();$('dVis').close();renderObra();toast('Visita guardada');
+      await put('pendientes',{id:uid(),obraId:o.id,visitaId:v.id,texto:t,resp:r.querySelector('select').value,sistema:v.sistema,etapa:v.etapa,fecha:v.fecha,abierto:true,creado:Date.now()},true)}
+    const ult=vOf(o.id).filter(x=>x.sistema===v.sistema&&x.etapa===v.etapa&&x.id!==v.id)[0];
+    if(!ult||v.fecha>=ult.fecha)await setEtapa(o,v.sistema,v.etapa,{estado:v.estado,avance:v.avance,fecha:v.fecha});
+    await borrarFotos(quitadas);nuevasFotos=[];quitadas=[];await clearDraft();$('dVis').close();view.tab='vis';render();toast('Visita guardada');
   }finally{b.disabled=false}});
 $('bDelVis').onclick=()=>confirmar('Eliminar visita','Se borrarán la visita y sus fotos. Los faltantes anotados se quedan en la lista.',async()=>{
-  const v=editVis;cancelVis();await borrarFotos(v.fotos);await del('visitas',v.id);$('dVis').close();toast('Visita eliminada')});
+  const v=editVis;cancelVis();await borrarFotos(v.fotos);await del('visitas',v.id);$('dVis').close();render();toast('Visita eliminada')});
 
 /* ---- correo ---- */
 let mEdit=false;
-function mailTo(){const o=obras.find(x=>x.id===view.id);return{tercero:o.emailTercero,cliente:o.emailCliente,oficina:o.emailOficina}[$('mPara').value]||''}
-function openMail(){const o=obras.find(x=>x.id===view.id),ab=pOf(o.id);mEdit=false;
+function avanceTxt(o){return sisOf(o).map(s=>{const e=etapas(o,s);return sisN(s)+' ('+pctS(o,s)+'%):\n'+ET.map(x=>'  - '+x.n+': '+EST[e[x.k].estado]+(e[x.k].estado==='proceso'||e[x.k].estado==='bloqueada'?' ('+(e[x.k].avance||0)+'%)':'')).join('\n')}).join('\n')}
+function mailTo(){const o=cur();return{tercero:o.emailTercero,cliente:o.emailCliente,oficina:o.emailOficina}[$('mPara').value]||''}
+function openMail(){const o=cur(),ab=pOf(o.id);mEdit=false;
   const pref=ab.some(p=>p.resp==='tercero')?'tercero':ab.some(p=>p.resp==='cliente')?'cliente':'oficina';
   $('mPara').value=pref;$('mEmail').value=mailTo();$('mFirma').value=firma;
-  $('mItems').innerHTML=ab.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" data-r="${esc(p.resp)}"${p.resp===pref?' checked':''}><span>${esc(p.texto)} <span class="mute small">· ${esc(RESP[p.resp]||'')} · ${etOf(p.etapa).n}</span></span></label>`).join('')||'<div class="mute small">No hay faltantes abiertos. Puedes escribir el mensaje a mano.</div>';
-  $('mAsunto').value='Pendientes para avanzar – '+o.nombre;genMail();$('dMail').showModal()}
-function genMail(){if(mEdit)return;const o=obras.find(x=>x.id===view.id);const ids=[...$('mItems').querySelectorAll('input:checked')].map(i=>i.value);
-  const it=pend.filter(p=>ids.includes(p.id));const s=etapas(o);
-  let t='Buenos días,\n\nPara continuar con los trabajos de redes, CCTV, domótica y sonido en '+o.nombre+(o.ubicacion?' ('+o.ubicacion+')':'')+', necesitamos lo siguiente:\n\n';
-  t+=it.length?it.map((p,i)=>(i+1)+'. '+p.texto+' ('+etOf(p.etapa).n+')').join('\n'):'1. ';
-  if($('mResumen').checked)t+='\n\nEstado actual de la obra:\n'+ET.map(e=>'- '+e.n+': '+EST[s[e.k].estado]+(s[e.k].estado==='proceso'||s[e.k].estado==='bloqueada'?' ('+(s[e.k].avance||0)+'%)':'')).join('\n');
+  $('mItems').innerHTML=ab.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" data-r="${esc(p.resp)}"${p.resp===pref?' checked':''}><span>${esc(p.texto)} <span class="mute small">· ${esc(RESP[p.resp]||'')}${p.sistema?' · '+esc(sisN(p.sistema)):''} · ${etOf(p.etapa).n} · ${dias(p.fecha)} días</span></span></label>`).join('')||'<div class="mute small">No hay faltantes abiertos. Puedes escribir el mensaje a mano.</div>';
+  $('mAsunto').value='Pendientes para avanzar - '+o.nombre;genMail();$('dMail').showModal()}
+function genMail(){if(mEdit)return;const o=cur();const ids=[...$('mItems').querySelectorAll('input:checked')].map(i=>i.value);
+  const it=pend.filter(p=>ids.includes(p.id));
+  let t='Buenos días,\n\nPara continuar con los trabajos de data/CCTV, domótica y sonido en '+o.nombre+(o.ubicacion?' ('+o.ubicacion+')':'')+', necesitamos lo siguiente:\n\n';
+  t+=it.length?it.map((p,i)=>(i+1)+'. '+p.texto+' ('+[sisN(p.sistema),etOf(p.etapa).n].filter(Boolean).join(', ')+')').join('\n'):'1. ';
+  if($('mResumen').checked)t+='\n\nAvance actual de la obra:\n'+avanceTxt(o);
   t+='\n\nQuedo atento a su confirmación.';
   $('mCuerpo').value=t;links()}
 function texto(){return $('mCuerpo').value+'\n\n'+$('mFirma').value}
@@ -504,17 +590,93 @@ $('mGmail').addEventListener('click',marcarPedido);$('mMailto').addEventListener
 $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText('Asunto: '+$('mAsunto').value+'\n\n'+texto());toast('Texto copiado');marcarPedido()}catch(e){$('mCuerpo').select();toast('Selecciona y copia el mensaje')}};
 
 /* ---- resumen ---- */
-async function resumen(){const o=obras.find(x=>x.id===view.id),s=etapas(o),u=vOf(o.id)[0],ab=pOf(o.id);
-  let t=o.nombre+(o.cliente?' – '+o.cliente:'')+'\nResumen al '+fd(today(),{day:'numeric',month:'long',year:'numeric'})+'\n\nEtapas:\n'+ET.map(e=>'- '+e.n+': '+EST[s[e.k].estado]+(s[e.k].estado!=='pendiente'?' ('+(s[e.k].avance||0)+'%)':'')).join('\n');
-  if(u)t+='\n\nÚltima visita ('+fd(u.fecha,{day:'numeric',month:'long'})+', '+etOf(u.etapa).n+'):\n'+(u.trabajo||'Sin detalle');
-  t+='\n\nFaltantes abiertos:\n'+(ab.map(p=>'- '+p.texto+' ['+(RESP[p.resp]||'')+']').join('\n')||'- Ninguno');
+async function resumen(){const o=cur(),u=vOf(o.id)[0],ab=pOf(o.id);
+  let t=o.nombre+(o.cliente?' - '+o.cliente:'')+'\nResumen al '+fd(today(),{day:'numeric',month:'long',year:'numeric'})+'\nAvance general: '+pctO(o)+'%\n\n'+avanceTxt(o);
+  if(u)t+='\n\nÚltima visita ('+fd(u.fecha,{day:'numeric',month:'long'})+', '+[sisN(u.sistema),etOf(u.etapa).n].filter(Boolean).join(' - ')+'):\n'+(u.trabajo||'Sin detalle');
+  t+='\n\nFaltantes abiertos:\n'+(ab.map(p=>'- '+p.texto+' ['+(RESP[p.resp]||'')+', '+dias(p.fecha)+' días]').join('\n')||'- Ninguno');
   try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Resumen copiado')}}catch(e){if(e.name!=='AbortError')try{await navigator.clipboard.writeText(t);toast('Resumen copiado')}catch(_){toast('No se pudo copiar')}}}
+
+/* ---- reporte PDF ---- */
+let pdfVis=null,pdfFile=null;
+function loadJsPDF(){if(window.jspdf)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src=JSPDF;s.onload=()=>res();s.onerror=()=>rej(new Error('Para preparar el primer reporte, abre la app una vez con internet.'));document.head.append(s)})}
+function openPdf(vId){const o=cur();pdfVis=vId||null;pdfFile=null;$('pOut').hidden=true;$('pMsg').textContent='';$('pGen').disabled=false;
+  $('pdfO').textContent=o.nombre;const ss=sisOf(o);$('pSis').innerHTML='<option value="">Todos</option>'+ss.map(s=>`<option value="${s}">${sisN(s)}</option>`).join('');
+  const vis=$('pAlc').querySelector('[value=visita]');vis.hidden=!vId;$('pAlc').value=vId?'visita':'todo';
+  const vs=vOf(o.id);$('pDesde').value=vs.at(-1)?.fecha||today();$('pHasta').value=today();pAlc();$('dPdf').showModal()}
+function pAlc(){const r=$('pAlc').value==='rango';$('pR1').hidden=!r;$('pR2').hidden=!r;$('pSis').disabled=$('pAlc').value==='visita'}
+$('pAlc').addEventListener('change',pAlc);
+const lat=s=>String(s??'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[○]/g,'-').replace(/[✓]/g,'+').replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g,'');
+async function pdfImg(id){const b=await fotoBlob(id);if(!b)return null;const c=await scaled(b,1100);return{d:c.toDataURL('image/jpeg',.72),w:c.width,h:c.height}}
+async function crearPdf(){
+  await loadJsPDF();const o=cur();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const M=15,W=180,BOT=280;let y=0;
+  const alc=$('pAlc').value,sf=alc==='visita'?'':$('pSis').value;
+  let vs=vOf(o.id).slice().reverse();
+  if(alc==='visita')vs=vs.filter(v=>v.id===pdfVis);if(alc==='ultima')vs=vs.slice(-1);
+  if(alc==='rango')vs=vs.filter(v=>v.fecha>=$('pDesde').value&&v.fecha<=$('pHasta').value);
+  if(sf)vs=vs.filter(v=>!v.sistema||v.sistema===sf);
+  const ss=sf?[sf]:(alc==='visita'&&vs[0]?.sistema?[vs[0].sistema]:sisOf(o));
+  const ensure=h=>{if(y+h>BOT){doc.addPage();y=M}};
+  const font=(sz,st='normal',c=[17,20,24])=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...c)};
+  const para=(t,sz=10,st='normal',c,x=M,w=W)=>{font(sz,st,c);const lh=sz*.42;for(const l of doc.splitTextToSize(lat(t),w)){ensure(lh);doc.text(l,x,y+lh*.8);y+=lh}};
+  const h2=t=>{ensure(14);y+=4;font(13,'bold');doc.text(lat(t),M,y+5);y+=8;doc.setDrawColor(226,229,234);doc.setLineWidth(.3);doc.line(M,y,M+W,y);y+=4};
+  // portada
+  doc.setFillColor(17,20,24);doc.rect(0,0,210,40,'F');
+  ET.forEach((e,i)=>{doc.setFillColor(...e.rgb);doc.rect(i*52.5,40,52.5,2,'F')});
+  font(9,'bold',[255,180,0]);doc.text('SINERGIA NETWORKS',M,12);
+  font(9,'normal',[200,205,212]);doc.text(lat(alc==='visita'?'Reporte de visita':alc==='ultima'?'Reporte de la última visita':alc==='rango'?'Reporte del '+fd($('pDesde').value,{day:'numeric',month:'long'})+' al '+fd($('pHasta').value,{day:'numeric',month:'long',year:'numeric'}):'Reporte de avance de obra'),M+W,12,{align:'right'});
+  font(22,'bold',[255,255,255]);doc.text(lat(o.nombre),M,25,{maxWidth:W});
+  font(10,'normal',[200,205,212]);doc.text(lat([o.cliente,o.ubicacion].filter(Boolean).join('  ·  ')||' '),M,33);
+  doc.text(lat('Fecha: '+fd(today(),{day:'numeric',month:'long',year:'numeric'})),M+W,33,{align:'right'});
+  y=50;
+  const kv=[['Contacto',o.contacto],['Correo cliente',o.emailCliente],['Canalización',o.tercero],['Inicio',o.inicio&&fd(o.inicio,{day:'numeric',month:'long',year:'numeric'})]].filter(x=>x[1]);
+  if(kv.length){kv.forEach(([k,v],i)=>{const x=M+(i%2)*90;if(i%2===0&&i)y+=6;font(8,'bold',[91,100,112]);doc.text(lat(k.toUpperCase()),x,y);font(10,'normal');doc.text(lat(v),x,y+4.5,{maxWidth:86})});y+=12}
+  // avance
+  h2('Avance por sistema'+(sf?'':' · general '+pctO(o)+'%'));
+  const cw=(W-40)/4;ensure(8);font(8,'bold',[91,100,112]);ET.forEach((e,i)=>doc.text(lat(e.n),M+40+i*cw+cw/2,y+3,{align:'center',maxWidth:cw-2}));y+=6;
+  for(const s of ss){ensure(13);const e=etapas(o,s);font(10,'bold');doc.text(lat(sisN(s)),M,y+5);font(9,'normal',[91,100,112]);doc.text(pctS(o,s)+'%',M,y+9.5);
+    ET.forEach((x,i)=>{const st=e[x.k],cx=M+40+i*cw+1,cwid=cw-2;
+      doc.setFillColor(238,240,243);doc.roundedRect(cx,y,cwid,11,1.5,1.5,'F');
+      const p=pctE(st)/100;if(st.estado==='bloqueada'){doc.setFillColor(230,38,31);doc.roundedRect(cx,y,cwid,11,1.5,1.5,'F')}
+      else if(p>0){doc.setFillColor(...x.rgb);doc.roundedRect(cx,y,Math.max(3,cwid*p),11,1.5,1.5,'F')}
+      const light=st.estado==='bloqueada'||p>=.55;font(7.5,'bold',light?[255,255,255]:[17,20,24]);
+      doc.text(lat(EST[st.estado]+(st.estado==='proceso'||st.estado==='bloqueada'?' '+(st.avance||0)+'%':'')),cx+cwid/2,y+6.8,{align:'center'})});
+    y+=14}
+  // faltantes
+  let ab=pOf(o.id);if(sf)ab=ab.filter(p=>!p.sistema||p.sistema===sf);if(alc==='visita')ab=ab.filter(p=>p.visitaId===pdfVis||!vs[0]?.sistema||p.sistema===vs[0].sistema);
+  if($('pFalt').checked){h2('Faltantes abiertos ('+ab.length+')');
+    if(!ab.length)para('No hay faltantes abiertos.',10,'normal',[91,100,112]);
+    ab.forEach(p=>{ensure(10);para('-  '+p.texto,10,'bold');para('   '+[RESP[p.resp],sisN(p.sistema),etOf(p.etapa).n,'abierto hace '+dias(p.fecha)+' días'].filter(Boolean).join(' · '),8.5,'normal',[91,100,112]);y+=1.5})}
+  // visitas
+  h2(alc==='visita'?'Detalle de la visita':'Visitas ('+vs.length+')');
+  if(!vs.length)para('No hay visitas en este periodo.',10,'normal',[91,100,112]);
+  for(const v of vs){const e=etOf(v.etapa);ensure(22);const y0=y;
+    font(12,'bold');doc.text(lat(fd(v.fecha,{weekday:'long',day:'numeric',month:'long',year:'numeric'})),M+4,y+5);y+=7;
+    para([sisN(v.sistema),e.n,EST[v.estado],(v.avance||0)+'%',v.personal].filter(Boolean).join(' · '),9,'normal',[91,100,112],M+4,W-4);y+=1;
+    if(v.trabajo){para('Trabajo realizado',8.5,'bold',[91,100,112],M+4);para(v.trabajo,10,'normal',undefined,M+4,W-4);y+=1}
+    if(v.obs){para('Observaciones',8.5,'bold',[91,100,112],M+4);para(v.obs,10,'normal',undefined,M+4,W-4);y+=1}
+    const pv=pend.filter(p=>p.visitaId===v.id);if(pv.length){para('Faltantes anotados',8.5,'bold',[91,100,112],M+4);pv.forEach(p=>para((p.abierto?'-  ':'+  ')+p.texto+(p.abierto?'':' (resuelto)'),10,'normal',undefined,M+4,W-4));y+=1}
+    if(y>y0){doc.setFillColor(...e.rgb);doc.rect(M,y0,1.5,Math.min(y-y0,BOT-y0),'F')}
+    if($('pFotos').checked&&(v.fotos||[]).length){const fw=(W-5)/2;
+      for(let i=0;i<v.fotos.length;i+=2){$('pMsg').textContent='Preparando fotos de '+fd(v.fecha)+'…';
+        const pair=[await pdfImg(v.fotos[i].id),v.fotos[i+1]?await pdfImg(v.fotos[i+1].id):null].filter(Boolean);
+        const hs=pair.map(p=>Math.min(fw*p.h/p.w,95));const rh=Math.max(0,...hs);if(!rh)continue;ensure(rh+4);
+        pair.forEach((p,j)=>{const w=hs[j]*p.w/p.h;doc.addImage(p.d,'JPEG',M+j*(fw+5)+(fw-w)/2,y,w,hs[j])});y+=rh+4}}
+    y+=6}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);font(8,'normal',[140,148,158]);doc.text(lat('Sinergia Networks · '+o.nombre),M,290);doc.text('Página '+i+' de '+n,M+W,290,{align:'right'})}
+  const name=lat('Reporte '+o.nombre+' '+today()).replace(/[^\w\s.-]/g,'').replace(/\s+/g,' ').trim()+'.pdf';
+  return new File([doc.output('blob')],name,{type:'application/pdf'})}
+$('pGen').onclick=async()=>{$('pGen').disabled=true;$('pOut').hidden=true;$('pMsg').textContent='Creando el PDF…';
+  try{pdfFile=await crearPdf();$('pMsg').textContent='Listo: '+pdfFile.name+' ('+Math.round(pdfFile.size/1024)+' KB).';$('pOut').hidden=false;$('pShare').hidden=!navigator.canShare?.({files:[pdfFile]})}
+  catch(e){$('pMsg').textContent='No se pudo crear el PDF: '+(e.message||e)}finally{$('pGen').disabled=false}};
+$('pShare').onclick=async()=>{try{await navigator.share({files:[pdfFile],title:pdfFile.name})}catch(e){if(e.name!=='AbortError')toast('No se pudo compartir')}};
+$('pDown').onclick=()=>descargar(pdfFile,$('pMsg'));
 
 /* ---- respaldo ---- */
 const b64=blob=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=()=>j(f.error);f.readAsDataURL(blob)});
 async function armarRespaldo(){
   const fts=await all('fotos');const fotosOut=[];for(const f of fts)fotosOut.push({id:f.id,type:f.type,data:await b64(f.blob)});
-  const data={app:'control-obras',version:1,exportado:new Date().toISOString(),obras,visitas,pendientes:pend,firma,fotos:fotosOut};
+  const data={app:'control-obras',version:2,exportado:new Date().toISOString(),obras,visitas,pendientes:pend,firma,fotos:fotosOut};
   const d=new Date(),n='respaldo-obras-'+today()+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.json';
   return new File([JSON.stringify(data)],n,{type:'application/json'})}
 async function marcarBak(){lastBak=Date.now();await setAj('lastBak',lastBak);renderBak();bakInfo()}
@@ -523,20 +685,20 @@ async function bakInfo(){const n=(await all('fotos').catch(()=>[])).length;
 function openBak(){$('bkMsg').textContent='';bakInfo();$('dBak').showModal()}
 $('bkShare').onclick=async()=>{$('bkMsg').textContent='Preparando el archivo…';try{const f=await armarRespaldo();
   if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Respaldo de obras'});await marcarBak();$('bkMsg').textContent='Respaldo compartido.'}
-  else{descargar(f);await marcarBak()}}catch(e){$('bkMsg').textContent=e.name==='AbortError'?'Cancelado.':'No se pudo compartir: '+(e.message||e)}};
-$('bkDown').onclick=async()=>{$('bkMsg').textContent='Preparando el archivo…';try{descargar(await armarRespaldo());await marcarBak()}catch(e){$('bkMsg').textContent='No se pudo crear: '+(e.message||e)}};
-function descargar(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('bkMsg').textContent='Archivo guardado en Descargas: '+f.name}
+  else{descargar(f,$('bkMsg'));await marcarBak()}}catch(e){$('bkMsg').textContent=e.name==='AbortError'?'Cancelado.':'No se pudo compartir: '+(e.message||e)}};
+$('bkDown').onclick=async()=>{$('bkMsg').textContent='Preparando el archivo…';try{descargar(await armarRespaldo(),$('bkMsg'));await marcarBak()}catch(e){$('bkMsg').textContent='No se pudo crear: '+(e.message||e)}};
+function descargar(f,msg){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);if(msg)msg.textContent='Guardado en Descargas: '+f.name}
 $('bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('bkMsg').textContent='Leyendo el respaldo…';
   try{const d=JSON.parse(await f.text());if(d.app!=='control-obras')throw new Error('El archivo no es un respaldo de esta app');
     for(const x of d.fotos||[]){const bin=atob(x.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       await tx('fotos','readwrite',s=>s.put({id:x.id,blob:new Blob([u],{type:x.type||'image/jpeg'}),type:x.type}))}
-    for(const o of d.obras||[])await put('obras',o);for(const v of d.visitas||[])await put('visitas',v);for(const p of d.pendientes||[])await put('pendientes',p);
+    for(const o of d.obras||[])await put('obras',migrar(o),true);for(const v of d.visitas||[])await put('visitas',v,true);for(const p of d.pendientes||[])await put('pendientes',p,true);
     if(d.firma){firma=d.firma;setAj('firma',firma)}
     $('bkMsg').textContent=`Listo: ${(d.obras||[]).length} obras, ${(d.visitas||[]).length} visitas y ${(d.fotos||[]).length} fotos restauradas.`;bakInfo();render()}
   catch(err){$('bkMsg').textContent='No se pudo restaurar: '+(err.message||err)}});
 $('bBak').onclick=openBak;$('bakGo').onclick=openBak;
 
-/* ---- confirmar, visor de fotos ---- */
+/* ---- confirmar, visor ---- */
 let cFn=null;
 function confirmar(t,m,fn){$('cT').textContent=t;$('cM').textContent=m;cFn=fn;$('dConf').showModal()}
 $('cOk').onclick=async()=>{const f=cFn;cFn=null;$('dConf').close();if(f)try{await f()}catch(e){}};
@@ -544,43 +706,51 @@ let lbL=[],lbI=0;
 async function lbShow(){$('lbImg').removeAttribute('src');$('lbImg').src=await fotoURL(lbL[lbI].id);$('lbN').textContent=(lbI+1)+' de '+lbL.length}
 $('lbPrev').onclick=()=>{lbI=(lbI-1+lbL.length)%lbL.length;lbShow()};$('lbNext').onclick=()=>{lbI=(lbI+1)%lbL.length;lbShow()};
 $('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('lbPrev').click();if(e.key==='ArrowRight')$('lbNext').click()});
-document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){const d=c.closest('dialog');if(d.id==='dVis')cancelVis();d.close()}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){const d=c.closest('dialog');if(d.id==='dVis')cancelVis();d.close()}
+  if(!e.target.closest('.more'))document.querySelectorAll('.more[open]').forEach(d=>d.open=false)});
 
 /* ---- eventos ---- */
-$('bNueva').onclick=()=>openObra();$('bNueva2').onclick=()=>openObra();
+$('bNueva').onclick=()=>openObra();$('bNueva2').onclick=()=>openObra();$('fab').onclick=()=>openVis();
 $('q').addEventListener('input',renderList);
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
-const go=id=>{view={v:'obra',id};showDone=false;history.pushState({id},'');show();scrollTo(0,0)};
+const go=id=>{view={v:'obra',id,tab:'avance'};showDone=false;history.pushState({id},'');show();scrollTo(0,0)};
 addEventListener('popstate',()=>{if(view.v==='obra'){view={v:'list'};show()}});
+$('bBack').onclick=()=>{history.state?history.back():(view={v:'list'},show())};
 $('grid').addEventListener('click',e=>{const c=e.target.closest('[data-obra]');if(c)go(c.dataset.obra)});
 $('grid').addEventListener('keydown',e=>{const c=e.target.closest('[data-obra]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(c.dataset.obra)}});
-$('vObra').addEventListener('click',e=>{const t=e.target;const o=obras.find(x=>x.id===view.id);
-  if(t.closest('#bBack')){history.state?history.back():(view={v:'list'},show());return}
-  if(t.closest('#bVis'))return openVis();
+$('vObra').addEventListener('click',e=>{const t=e.target;const o=cur();
+  const tb=t.closest('[data-tab]');if(tb){view.tab=tb.dataset.tab;renderObra();return}
+  if(t.closest('#bPdf'))return openPdf();
   if(t.closest('#bMail'))return openMail();
   if(t.closest('#bRes'))return resumen();
   if(t.closest('#bEdit'))return openObra(o);
+  if(t.closest('#bDel'))return borrarObra(o);
   if(t.closest('#bDone')){showDone=!showDone;renderObra();return}
   const et=t.closest('[data-et]');if(et)return openEt(et.dataset.et);
+  const pv=t.closest('[data-pv]');if(pv)return openPdf(pv.dataset.pv);
   const ev=t.closest('[data-ev]');if(ev)return openVis(visitas.find(v=>v.id===ev.dataset.ev));
   const lb=t.closest('[data-lb]');if(lb){lbL=visitas.find(v=>v.id===lb.dataset.lb).fotos;lbI=+lb.dataset.i;lbShow();$('lb').showModal()}});
 $('vObra').addEventListener('change',async e=>{const c=e.target.closest('[data-p]');if(!c)return;
   await patch('pendientes',c.dataset.p,c.checked?{abierto:false,resuelto:today()}:{abierto:true,resuelto:''}).catch(()=>{c.checked=!c.checked})});
 $('vObra').addEventListener('submit',async e=>{if(e.target.id!=='fQuick')return;e.preventDefault();const t=$('qTxt').value.trim();if(!t)return;
-  await put('pendientes',{id:uid(),obraId:view.id,visitaId:'',texto:t,resp:$('qResp').value,etapa:$('qEt').value,fecha:today(),abierto:true,creado:Date.now()})});
+  await put('pendientes',{id:uid(),obraId:view.id,visitaId:'',texto:t,resp:$('qResp').value,sistema:$('qSis').value,etapa:$('qEt').value,fecha:today(),abierto:true,creado:Date.now()});toast('Faltante añadido')});
 
 /* ---- conexión ---- */
 function net(){$('net').hidden=navigator.onLine;$('net').textContent='Sin conexión: todo se sigue guardando en el teléfono.'}
 addEventListener('online',net);addEventListener('offline',net);
 
-/* ---- inicio ---- */
+/* ---- datos de la versión anterior: una sola línea de etapas pasa a cada sistema ---- */
+function migrar(o){if(o.sist)return o;const n=Object.assign({},o);n.sistemas=sisOf(o);n.sist={};n.sistemas.forEach(s=>n.sist[s]=JSON.parse(JSON.stringify(o.etapas||{})));return n}
+
 async function start(){
-  $('demoMetro').innerHTML=metro({etapas:{canal:{estado:'lista',avance:100},cable:{estado:'proceso',avance:60},rack:{estado:'bloqueada',avance:20}}},true);
+  const demo={sist:{data:{canal:{estado:'lista',avance:100},cable:{estado:'proceso',avance:60},rack:{estado:'bloqueada',avance:20}}}};
+  $('demoMetro').innerHTML=`<section class="sys"><div class="sh2"><h3>Data / CCTV</h3><span class="pp">${pctS(demo,'data')}%</span></div>${metro(demo,'data')}</section>`;
   net();
   try{idb=await openDB();[obras,visitas,pend]=await Promise.all([all('obras'),all('visitas'),all('pendientes')]);
+    for(const o of obras)if(!o.sist)await put('obras',migrar(o),true);
     firma=(await getAj('firma'))||firma;lastBak=(await getAj('lastBak'))||0;ready=true;show();
     const dr=await getAj('draft');
-    if(dr&&obras.some(o=>o.id===dr.obra)){view={v:'obra',id:dr.obra};show();openVis(visitas.find(v=>v.id===dr.edit)||null,dr)}}
+    if(dr&&obras.some(o=>o.id===dr.obra)){view={v:'obra',id:dr.obra,tab:'vis'};show();openVis(visitas.find(v=>v.id===dr.edit)||null,dr)}}
   catch(e){$('status').hidden=false;$('status').textContent='No se pudo abrir el almacenamiento del teléfono: '+(e.message||e)}
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
