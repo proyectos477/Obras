@@ -79,7 +79,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
 .warn{color:var(--red);font-weight:700}
 .empty{padding:32px 0 64px;max-width:640px}
 .empty h2{font-size:28px;margin-bottom:10px}
-.srow{display:grid;grid-template-columns:92px minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:13px}
+.srow{display:grid;grid-template-columns:118px minmax(0,1fr) 38px;gap:8px;align-items:center;font-size:13px}
 .srow .sn{font-weight:700}
 .srow .sp{text-align:end;font-weight:700}
 .srow .cur{grid-column:2/4;font-size:12px;color:var(--mute);margin-top:-6px}
@@ -134,8 +134,26 @@ button.st:active .dot{transform:scale(.94)}
 
 <style>
 #vObra{padding-bottom:110px}
-.ohead{padding:18px 0 14px}
+.ohead{background:var(--dark);color:#fff;margin:0 -16px 14px;padding:16px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .ohead h1{font-size:clamp(26px,5vw,40px)}
+.ohead .mute,.ohead .info{color:#bcd3e6}
+.ohead .chipsys{grid-column:1/-1}
+.ohead .chipsys span{background:var(--dark2);color:#fff}
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring b{position:absolute;font-size:15px;font-weight:800;line-height:1}
+.ring b small{display:block;font-size:9px;font-weight:600;opacity:.7;text-align:center;margin-top:2px}
+.ico{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chipsys span{display:inline-flex;gap:5px;align-items:center}
+.srow .sn{display:flex;gap:5px;align-items:center}
+.srow .sn .ico{width:15px;height:15px;color:var(--mute)}
+.sys h3{display:flex;gap:8px;align-items:center}
+.sys h3 .ico{width:22px;height:22px;color:var(--pri)}
+.vt2{display:flex;gap:12px;align-items:flex-start}
+.vd{flex:none;width:52px;text-align:center;background:var(--soft);border-radius:12px;padding:6px 0 5px;line-height:1}
+.vd b{display:block;font-size:22px;font-weight:800}
+.vd span{font-size:12px;font-weight:700;color:var(--mute);text-transform:capitalize}
+.hero{background:radial-gradient(120% 80% at 100% 0%,var(--dark2),var(--dark) 60%)}
 .info{font-size:14px;color:var(--mute);margin-top:6px}
 .chipsys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chipsys span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--soft)}
@@ -186,9 +204,11 @@ button.st:active .dot{transform:scale(.94)}
 
 <style>
 dialog{border:0;border-radius:22px;padding:0;width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 24px);background:var(--sf);color:var(--ink)}
+@media(max-width:640px){dialog:not(#lb){margin:auto 0 0;width:100vw;max-width:100vw;border-radius:22px 22px 0 0;max-height:94dvh}dialog:not(#lb)[open]{animation:sube .22s ease-out}dialog:not(#lb) form::before,dialog:not(#lb) .in::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 12px}}
+@keyframes sube{from{transform:translateY(60px);opacity:.4}}
 dialog::backdrop{background:rgb(0 0 0/.55)}
 dialog form,dialog .in{padding:20px}
-dialog h2{font-size:24px;margin-bottom:4px}
+dialog h2{font-size:24px;margin-bottom:4px;outline:none}
 .dfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:20px;position:sticky;bottom:0;background:var(--sf);padding:10px 0 2px}
 .dfoot .l{margin-inline-end:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
@@ -223,7 +243,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </style>
 
 <dialog id="dObra"><form id="fObra">
-  <h2 id="dObraT">Nueva obra</h2>
+  <h2 id="dObraT" tabindex="-1" autofocus>Nueva obra</h2>
   <label for="oNombre">Nombre de la obra o villa *</label><input id="oNombre" required placeholder="Villa Arrecife 11">
   <label>Sistemas que incluye</label>
   <div class="sysck" id="oSis"></div>
@@ -242,7 +262,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </form></dialog>
 
 <dialog id="dVis"><form id="fVis">
-  <h2 id="dVisT">Registrar visita</h2>
+  <h2 id="dVisT" tabindex="-1" autofocus>Registrar visita</h2>
   <div class="mute small" id="dVisO"></div>
   <div class="two">
     <div><label for="vFecha">Fecha</label><input id="vFecha" type="date" required></div>
@@ -268,7 +288,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </form></dialog>
 
 <dialog id="dFalt"><form id="fFalt">
-  <h2>Faltante</h2>
+  <h2 tabindex="-1" autofocus>Faltante</h2>
   <label for="fTxt">Qué falta</label><textarea id="fTxt" style="min-height:70px" required></textarea>
   <div class="two">
     <div><label for="fResp">Responsable</label><select id="fResp"></select></div>
@@ -281,7 +301,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </form></dialog>
 
 <dialog id="dEt"><form id="fEt">
-  <h2 id="dEtT">Etapa</h2>
+  <h2 id="dEtT" tabindex="-1" autofocus>Etapa</h2>
   <div class="mute small">Ajuste manual del estado, sin registrar visita.</div>
   <label for="eEstado">Estado</label><select id="eEstado"></select>
   <label for="eAvance">Avance</label><div class="range"><input id="eAvance" type="range" min="0" max="100" step="5"><output id="eAvO">0%</output></div>
@@ -289,7 +309,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </form></dialog>
 
 <dialog id="dPdf"><div class="in">
-  <h2>Reporte en PDF</h2>
+  <h2 tabindex="-1" autofocus>Reporte en PDF</h2>
   <div class="mute small" id="pdfO"></div>
   <div class="two">
     <div><label for="pAlc">Qué incluir</label><select id="pAlc"><option value="todo">Toda la obra</option><option value="rango">Visitas entre dos fechas</option><option value="ultima">Solo la última visita</option><option value="visita" hidden>Una visita</option></select></div>
@@ -307,7 +327,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </div></dialog>
 
 <dialog id="dMail"><div class="in">
-  <h2>Correo de faltantes</h2>
+  <h2 tabindex="-1" autofocus>Correo de faltantes</h2>
   <div class="mute small">Prepara el texto aquí y envíalo desde tu correo. La app no envía nada sola. Sin señal, Gmail lo deja en la bandeja de salida.</div>
   <div class="two">
     <div><label for="mPara">Para</label><select id="mPara"><option value="tercero">Tercero de canalización</option><option value="cliente">Cliente</option><option value="oficina">Oficina o compras</option><option value="otro">Otro</option></select></div>
@@ -329,7 +349,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </div></dialog>
 
 <dialog id="dBak"><div class="in">
-  <h2>Respaldo</h2>
+  <h2 tabindex="-1" autofocus>Respaldo</h2>
   <p class="mute small">Tus obras, visitas, faltantes y fotos están guardados solo en este teléfono. Guarda un respaldo en Google Drive cada semana; con él puedes recuperar todo en otro teléfono.</p>
   <div id="bakInfo" class="small"></div>
   <div class="sendrow">
@@ -346,7 +366,7 @@ legend{font-weight:800;font-size:17px;padding:0}
 </div></dialog>
 
 <dialog id="dConf"><div class="in">
-  <h2 id="cT">¿Seguro?</h2><p id="cM" class="mute"></p>
+  <h2 id="cT" tabindex="-1" autofocus>¿Seguro?</h2><p id="cM" class="mute"></p>
   <div class="dfoot"><button type="button" data-close>Cancelar</button><button type="button" class="pri" id="cOk" style="background:var(--red);border-color:var(--red);color:#fff">Eliminar</button></div>
 </div></dialog>
 
@@ -372,6 +392,9 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const etOf=k=>ET.find(e=>e.k===k)||ET[0];
 const sisN=k=>SIS.find(s=>s.k===k)?.n||'';
+const IC={data:'<rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/>',domo:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-5h6v5"/>',sonido:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/>'};
+const ico=s=>IC[s]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[s]}</svg>`:'';
+function ring(p,sz,col,track){const r=sz/2-4,c=2*Math.PI*r;return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${track}" stroke-width="6"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/></svg><b>${p}%<small>avance</small></b></div>`}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
 const fd=(s,o={day:'numeric',month:'short'})=>{const d=pd(s);return d?d.toLocaleDateString('es-DO',o):''};
@@ -428,7 +451,7 @@ function metro(o,s,click){
     const tag=click?`button type="button" data-et="${s}|${e.k}"`:'div';
     return `<${tag} class="st ${x.estado}${on?' on':''}" style="--c:${e.c}"><span class="dot">${esc(mark)}</span><span class="n"><span class="l">${e.n}</span><span class="sh">${e.sh}</span></span><span class="s">${EST[x.estado]}${x.estado==='proceso'||x.estado==='bloqueada'?' · '+(x.avance||0)+'%':''}</span></${click?'button':'div'}>`}).join('')+'</div>';
 }
-function mini(o,s){const e=etapas(o,s);return `<div class="srow"><span class="sn">${sisN(s)}</span><div class="mbar">${ET.map(x=>`<i class="${e[x.k].estado}" style="--c:${x.c};--p:${pctE(e[x.k])}%"></i>`).join('')}</div><span class="sp">${pctS(o,s)}%</span><span class="cur">${esc(actual(o,s))}</span></div>`}
+function mini(o,s){const e=etapas(o,s);return `<div class="srow"><span class="sn">${ico(s)}${sisN(s)}</span><div class="mbar">${ET.map(x=>`<i class="${e[x.k].estado}" style="--c:${x.c};--p:${pctE(e[x.k])}%"></i>`).join('')}</div><span class="sp">${pctS(o,s)}%</span><span class="cur">${esc(actual(o,s))}</span></div>`}
 const vOf=id=>visitas.filter(v=>v.obraId===id).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.creado||0)-(a.creado||0));
 const pOf=(id,open=true)=>pend.filter(p=>p.obraId===id&&(open?p.abierto:!p.abierto)).sort((a,b)=>(a.creado||0)-(b.creado||0));
 const cur=()=>obras.find(x=>x.id===view.id);
@@ -448,7 +471,7 @@ function renderList(){
     &&(filtro==='todas'||(filtro==='activas'&&!terminada(o))||(filtro==='bloq'&&bloq(o))||(filtro==='listas'&&terminada(o))))
     .map(o=>({o,ult:vOf(o.id)[0]})).sort((a,b)=>(b.ult?.fecha||b.o.inicio||'').localeCompare(a.ult?.fecha||a.o.inicio||''));
   $('grid').innerHTML=list.map(({o,ult})=>{const n=pOf(o.id).length;
-    return `<article class="card" tabindex="0" data-obra="${esc(o.id)}"><div class="top"><div><h2>${esc(o.nombre)}</h2><div class="mute small">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div></div><div class="pct">${pctO(o)}%<small>avance</small></div></div>
+    return `<article class="card" tabindex="0" data-obra="${esc(o.id)}"><div class="top"><div><h2>${esc(o.nombre)}</h2><div class="mute small">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div></div>${ring(pctO(o),62,"var(--pri)","var(--soft)")}</div>
     ${sisOf(o).map(s=>mini(o,s)).join('')}
     <div class="foot"><span>${ult?'Última visita: '+esc(fd(ult.fecha,{weekday:'short',day:'numeric',month:'short'})):'Sin visitas'}</span><span class="${n?'warn':''}">${n?n+(n===1?' faltante':' faltantes'):'Sin faltantes'}</span></div></article>`}).join('')
     ||(obras.length?'<p class="mute">Ninguna obra coincide.</p>':'');
@@ -465,20 +488,20 @@ function renderObra(){
   const info=[o.contacto&&'Contacto: '+esc(o.contacto),o.emailCliente&&esc(o.emailCliente),o.tercero&&'Canalización: '+esc(o.tercero),o.emailTercero&&esc(o.emailTercero)].filter(Boolean).join(' · ');
   const t=view.tab||'avance';
   let body='';
-  if(t==='avance')body=ss.map(s=>`<section class="sys"><div class="sh2"><h3>${sisN(s)}</h3><span class="pp">${pctS(o,s)}%</span></div>${metro(o,s,true)}</section>`).join('')+'<p class="mute small">Toca una etapa para ajustar su estado sin registrar visita.</p>';
+  if(t==='avance')body=ss.map(s=>`<section class="sys"><div class="sh2"><h3>${ico(s)}${sisN(s)}</h3><span class="pp">${pctS(o,s)}%</span></div>${metro(o,s,true)}</section>`).join('')+'<p class="mute small">Toca una etapa para ajustar su estado sin registrar visita.</p>';
   if(t==='falt')body=`${ab.length?`<ul class="pend">${ab.map(pli).join('')}</ul>`:'<div class="emptyp">No hay nada pendiente.</div>'}
     <form class="quick" id="fQuick"><input id="qTxt" placeholder="Nuevo faltante" aria-label="Nuevo faltante">${sel('qResp',Object.entries(RESP),'Responsable')}${sel('qSis',ss.map(s=>[s,sisN(s)]),'Sistema')}${sel('qEt',ET.map(e=>[e.k,e.n]),'Etapa')}<button class="pri">Añadir</button></form>
     ${ce.length?`<button type="button" class="ghost" id="bDone" style="margin-top:10px">${showDone?'Ocultar':'Ver'} resueltos (${ce.length})</button>${showDone?`<ul class="pend">${ce.map(pli).join('')}</ul>`:''}`:''}`;
   if(t==='vis')body=vs.map(v=>{const e=etOf(v.etapa);const pv=pend.filter(p=>p.visitaId===v.id);
-    return `<article class="visit" style="--c:${e.c}"><div class="vt"><div><h3>${esc(fd(v.fecha,{weekday:'long',day:'numeric',month:'long'}))}</h3><div class="small mute">${v.sistema?esc(sisN(v.sistema))+' · ':''}${e.n} · ${EST[v.estado]||''} · ${v.avance||0}%${v.personal?' · '+esc(v.personal):''}</div></div></div>
+    return `<article class="visit" style="--c:${e.c}"><div class="vt2"><div class="vd"><b>${pd(v.fecha)?.getDate()||''}</b><span>${esc(fd(v.fecha,{month:'short'}))}</span></div><div><h3>${esc(fd(v.fecha,{weekday:'long'}))}${v.sistema?' · '+esc(sisN(v.sistema)):''}</h3><div class="small mute">${e.n} · ${EST[v.estado]||''} · ${v.avance||0}%${v.personal?' · '+esc(v.personal):''}</div></div></div>
     ${v.trabajo?`<div class="lbl">Trabajo realizado</div><p>${esc(v.trabajo)}</p>`:''}
     ${v.obs?`<div class="lbl">Observaciones</div><p>${esc(v.obs)}</p>`:''}
     ${pv.length?`<div class="lbl">Faltantes anotados</div>${pv.map(p=>`<button type="button" class="fv" data-ef="${esc(p.id)}">${p.abierto?'○':'✓'} ${esc(p.texto)}</button>`).join('')}`:''}
     ${(v.fotos||[]).length?`<div class="strip">${v.fotos.map((f,i)=>`<button type="button" data-lb="${esc(v.id)}" data-i="${i}" aria-label="Ver foto ${i+1}">${img(f.id)}</button>`).join('')}</div>`:''}
     <div class="vb"><button type="button" data-ev="${esc(v.id)}">Editar visita</button><button type="button" data-pv="${esc(v.id)}">PDF de esta visita</button></div>
     </article>`}).join('')||'<div class="emptyp">Aún no hay visitas. Registra la primera con el botón amarillo.</div>';
-  $('vObra').innerHTML=`<div class="ohead"><h1>${esc(o.nombre)}</h1><div class="mute">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div>${info?`<div class="info">${info}</div>`:''}${o.notas?`<div class="info" style="white-space:pre-wrap">${esc(o.notas)}</div>`:''}
-    <div class="chipsys">${ss.map(s=>`<span>${sisN(s)} · ${pctS(o,s)}%</span>`).join('')}</div></div>
+  $('vObra').innerHTML=`<div class="ohead"><div><h1>${esc(o.nombre)}</h1><div class="mute">${esc([o.cliente,o.ubicacion].filter(Boolean).join(' · '))}</div>${info?`<div class="info">${info}</div>`:''}${o.notas?`<div class="info" style="white-space:pre-wrap">${esc(o.notas)}</div>`:''}</div>${ring(pctO(o),72,'#ffb400','rgba(255,255,255,.15)')}
+    <div class="chipsys">${ss.map(s=>`<span>${ico(s)}${sisN(s)} · ${pctS(o,s)}%</span>`).join('')}</div></div>
   <div class="acts"><button type="button" class="pri" id="bPdf">Reporte PDF</button><button type="button" id="bMail">Correo</button>
     <details class="more"><summary>Más opciones</summary><div class="menu"><button type="button" id="bRes">Compartir resumen</button><button type="button" id="bEdit">Editar obra</button><button type="button" class="danger" id="bDel">Eliminar obra</button></div></details></div>
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="avance" aria-selected="${t==='avance'}">Avance</button><button type="button" role="tab" data-tab="falt" aria-selected="${t==='falt'}">Faltantes (${ab.length})</button><button type="button" role="tab" data-tab="vis" aria-selected="${t==='vis'}">Visitas (${vs.length})</button></div>
@@ -790,7 +813,7 @@ function migrar(o){if(o.sist)return o;const n=Object.assign({},o);n.sistemas=sis
 
 async function start(){
   const demo={sist:{data:{canal:{estado:'lista',avance:100},cable:{estado:'proceso',avance:60},rack:{estado:'bloqueada',avance:20}}}};
-  $('demoMetro').innerHTML=`<section class="sys"><div class="sh2"><h3>Data / CCTV</h3><span class="pp">${pctS(demo,'data')}%</span></div>${metro(demo,'data')}</section>`;
+  $('demoMetro').innerHTML=`<section class="sys"><div class="sh2"><h3>${ico('data')}Data / CCTV</h3><span class="pp">${pctS(demo,'data')}%</span></div>${metro(demo,'data')}</section>`;
   net();
   try{idb=await openDB();[obras,visitas,pend]=await Promise.all([all('obras'),all('visitas'),all('pendientes')]);
     for(const o of obras)if(!o.sist)await put('obras',migrar(o),true);
