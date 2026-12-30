@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin conexión.
-const V = 'obras-v3';
+const V = 'obras-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 
